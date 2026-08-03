@@ -432,19 +432,13 @@ export class ModelsService {
       })
     }
 
-    // Если пользователь входит в группы /ds или /ds/ds_lead
-    if (
-      formattedGroups.includes('/ds') ||
-      formattedGroups.includes('/ds/ds_lead')
-    ) {
-      // Извлекаем последние сегменты групп
-      const userDepartments = formattedGroups
-        .filter((group) => group.startsWith('/departament'))
-        .map((group) => group.split('/').pop() || '')
+    if (this.isDsUserGroup(formattedGroups)) {
+      const userDepartments =
+        this.extractDsDepartmentsFromGroups(formattedGroups)
 
-      const userStreams = userDepartments.flatMap((department) => {
-        return DEPARTMENT_TO_STREAM_MAPPING[department] || []
-      })
+      const userStreams = userDepartments.flatMap(
+        (department) => DEPARTMENT_TO_STREAM_MAPPING[department] || []
+      )
 
       return models.filter((model) => {
         const modelStream = model.ds_stream
@@ -457,6 +451,34 @@ export class ModelsService {
     }
 
     return models
+  }
+
+  private isDsUserGroup(groups: string[]): boolean {
+    return groups.some(
+      (group) =>
+        group === 'ds' ||
+        group === '/ds' ||
+        group === 'ds_lead' ||
+        group === '/ds/ds_lead' ||
+        group.endsWith('/ds_lead')
+    )
+  }
+
+  private extractDsDepartmentsFromGroups(groups: string[]): string[] {
+    const mappingKeys = Object.keys(DEPARTMENT_TO_STREAM_MAPPING)
+
+    const fromPaths = groups
+      .filter(
+        (group) =>
+          group.startsWith('/departament') &&
+          !group.startsWith('/departament_business_customer')
+      )
+      .map((group) => group.split('/').pop() || '')
+      .filter(Boolean)
+
+    const fromFlat = groups.filter((group) => mappingKeys.includes(group))
+
+    return [...new Set([...fromPaths, ...fromFlat])]
   }
 
   private isBasicInfoArtefact(label) {
