@@ -26,6 +26,7 @@ import { sortOrder } from './constants'
 import { ModelsService } from '../modules/models/models.service'
 import { Model } from 'src/modules/models/interfaces'
 import { ArtefactHistorySourceService } from 'src/modules/artefacts/services'
+import { SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL } from 'src/modules/artefacts/constants/history-read-source'
 
 interface LegacyTemplateValue {
   [key: string]: string[]
@@ -89,14 +90,18 @@ export class ApiService {
       return []
     }
 
+    const sumHistoryParams = {
+      model_id,
+      artefact_tech_label,
+      sum_artefact_id:
+        SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL[artefact_tech_label] ?? null
+    }
+
     let result = []
 
     if (readSource === 'merge') {
       const [sumResult, mrmResult] = await Promise.all([
-        this.sumDatabaseService.query(getSumModelHistorySql, {
-          model_id,
-          artefact_tech_label
-        }),
+        this.sumDatabaseService.query(getSumModelHistorySql, sumHistoryParams),
         this.mrmDatabaseService.query(getSumRmModelHistorySql, {
           model_id,
           artefact_tech_label,
@@ -109,10 +114,10 @@ export class ApiService {
       ]
     } else if (readSource === 'sum') {
       result = this.tagHistoryRows(
-        await this.sumDatabaseService.query(getSumModelHistorySql, {
-          model_id,
-          artefact_tech_label
-        }),
+        await this.sumDatabaseService.query(
+          getSumModelHistorySql,
+          sumHistoryParams
+        ),
         'sum'
       )
     } else if (readSource === 'mrm') {
@@ -141,10 +146,10 @@ export class ApiService {
             'mrm'
           )
         : this.tagHistoryRows(
-            await this.sumDatabaseService.query(getSumModelHistorySql, {
-              model_id,
-              artefact_tech_label
-            }),
+            await this.sumDatabaseService.query(
+              getSumModelHistorySql,
+              sumHistoryParams
+            ),
             'sum'
           )
     }
