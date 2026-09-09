@@ -429,31 +429,94 @@ export class ModelsService {
       )
     }
 
-    // Если пользователь входит в группы /ds или /ds/ds_lead
+    // Если пользователь входит в группы /ds или /ds/ds_lead —
+    // ограничиваем видимость моделей по стримам пользователя (Стрим-исполнитель)
     if (
       formattedGroups.includes('/ds') ||
       formattedGroups.includes('/ds/ds_lead')
     ) {
-      // Извлекаем последние сегменты групп
-      const userDepartments = formattedGroups
-        .filter((group) => group.startsWith('/departament'))
-        .map((group) => group.split('/').pop() || '')
+      return this.filterModelsByUserStreams(models, formattedGroups)
+    }
 
-      const userStreams = userDepartments.flatMap((department) => {
-        return DEPARTMENT_TO_STREAM_MAPPING[department] || []
-      })
-
-      return models.filter((model) => {
-        const modelStream = model.ds_stream
-
-        return (
-          userStreams.includes(modelStream) ||
-          userDepartments.includes(modelStream)
-        )
-      })
+    // PRJ-COMMON-26, 45.3: «Бизнес-партнер стрима» (mipm_stream) — видимость моделей
+    // по AD-группам dev_sum_mipm_* → конкретное значение «Стрим-исполнитель»
+    if (formattedGroups.some((group) => group.includes('mipm_stream'))) {
+      return this.filterModelsByMipmStream(models, formattedGroups)
     }
 
     return models
+  }
+
+  /**
+   * PRJ-COMMON-26, 45.3: видимость моделей для роли «Бизнес-партнер стрима» (mipm_stream).
+   *
+   * Стримы определяются по группам Keycloak БЕЗ привязки к префиксу стенда
+   * (dev_/test_/prod_ могут различаться), по аналогии со Смарт-Анкетой:
+   *  1) суффикс AD-группы (…_kmbkcb, …_rb, …_rnd, …_finmdl, …_ai/…_ptitpc);
+   *  2) департаментные группы → DEPARTMENT_TO_STREAM_MAPPING.
+   */
+  private filterModelsByMipmStream(
+    models: Model[],
+    formattedGroups: string[]
+  ): Model[] {
+    const MIPM_STREAM_SUFFIX_TO_STREAM: Record<string, string> = {
+      kmbkcb: 'Разработка моделей для КМБ и КСБ',
+      rb: 'Моделирование РБ',
+      rnd: 'Моделирование RnD',
+      finmdl: 'Финансовое моделирование',
+      ai: 'AI-модели партнерств',
+      ptitpc: 'AI-модели партнерств'
+    }
+    const MIPM_STREAM_SUFFIX_RE = /(?:^|_)(kmbkcb|rb|rnd|finmdl|ai|ptitpc)$/i
+
+    const allowedStreams = new Set<string>()
+
+    for (const group of formattedGroups) {
+      const leaf = group.split('/').pop()?.trim() || ''
+      if (!leaf) continue
+
+      // 1) Суффикс AD-группы (префикс стенда не учитывается)
+      const suffixMatch = leaf.match(MIPM_STREAM_SUFFIX_RE)
+      if (suffixMatch) {
+        const stream =
+          MIPM_STREAM_SUFFIX_TO_STREAM[suffixMatch[1].toLowerCase()]
+        if (stream) allowedStreams.add(stream)
+      }
+
+      // 2) Департаментные группы → DEPARTMENT_TO_STREAM_MAPPING
+      const mapped = DEPARTMENT_TO_STREAM_MAPPING[leaf] || []
+      mapped.forEach((stream) => allowedStreams.add(stream))
+    }
+
+    return models.filter((model) => allowedStreams.has(model.ds_stream))
+  }
+
+  /**
+   * Ограничивает видимость моделей по «Стрим-исполнитель» (model.ds_stream).
+   * Стримы пользователя определяются из департаментных групп (/departament/…)
+   * через DEPARTMENT_TO_STREAM_MAPPING.
+   */
+  private filterModelsByUserStreams(
+    models: Model[],
+    formattedGroups: string[]
+  ): Model[] {
+    // Извлекаем последние сегменты департаментных групп
+    const userDepartments = formattedGroups
+      .filter((group) => group.startsWith('/departament'))
+      .map((group) => group.split('/').pop() || '')
+
+    const userStreams = userDepartments.flatMap((department) => {
+      return DEPARTMENT_TO_STREAM_MAPPING[department] || []
+    })
+
+    return models.filter((model) => {
+      const modelStream = model.ds_stream
+
+      return (
+        userStreams.includes(modelStream) ||
+        userDepartments.includes(modelStream)
+      )
+    })
   }
 
   private isBasicInfoArtefact(label) {
