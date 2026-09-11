@@ -1,4 +1,4 @@
--- =============================================================================
+const restrictMipmArtefactRolesSql = `
 -- PRJ-COMMON-26, задача №3: сокращение полномочий Бизнес-партнера в СУРМ.
 -- Снимаем право редактирования атрибутов карточки модели у ролей
 -- mipm / mipm_lead через матрицу artefact_source_roles (allow-list:
@@ -9,13 +9,8 @@
 --   2) зеркалируем текущие права mipm на mipm_lead (единая стартовая точка);
 --   3) удаляем строки матрицы по ограничиваемым атрибутам у mipm и mipm_lead.
 --
--- Идемпотентно; выполняется в одной транзакции.
--- Запуск: psql ... -v ON_ERROR_STOP=1 -f restrict_mipm_artefact_roles.sql
--- =============================================================================
-
-\set ON_ERROR_STOP on
-
-BEGIN;
+-- Идемпотентно. Транзакция и реестр mrms_startup_migrations управляются
+-- StartupSqlMigrationService (BEGIN/COMMIT оборачиваются сервисом).
 
 -- 1) Роль mipm_lead (если отсутствует)
 INSERT INTO roles (role_name)
@@ -49,13 +44,6 @@ WHERE asr.artefact_id = a.artefact_id
       'model_epic_12_date','rfd','implementation_segment','significance_validity',
       'group_company','responsible_for_significance_validity'
   );
+`
 
--- Контрольный вывод (для проверки результата)
-SELECT r.role_name, asr.model_source, a.artefact_tech_label, a.artefact_label
-FROM artefact_source_roles asr
-JOIN roles r     ON r.role_id = asr.role_id
-JOIN artefacts a ON a.artefact_id = asr.artefact_id
-WHERE r.role_name IN ('mipm', 'mipm_lead')
-ORDER BY r.role_name, asr.model_source, a.artefact_label;
-
-COMMIT;
+export { restrictMipmArtefactRolesSql }

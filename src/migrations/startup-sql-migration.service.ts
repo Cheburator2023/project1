@@ -14,6 +14,7 @@ import {
   clearIntroductionDateArtefactInMrmSql,
   clearIntroductionDateArtefactInSumSql
 } from './sql/006_clear_introduction_date_artefact'
+import { restrictMipmArtefactRolesSql } from './sql/007_restrict_mipm_artefact_roles'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -69,6 +70,12 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '006_clear_introduction_date_artefact',
     sql: clearIntroductionDateArtefactInMrmSql
+  },
+  // PRJ-COMMON-26: ограничение прав Бизнес-партнера (mipm/mipm_lead)
+  // через матрицу artefact_source_roles (allow-list)
+  {
+    id: '007_restrict_mipm_artefact_roles',
+    sql: restrictMipmArtefactRolesSql
   }
 ]
 
