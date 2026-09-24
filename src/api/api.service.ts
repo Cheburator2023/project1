@@ -26,7 +26,11 @@ import { sortOrder } from './constants'
 import { ModelsService } from '../modules/models/models.service'
 import { Model } from 'src/modules/models/interfaces'
 import { ArtefactHistorySourceService } from 'src/modules/artefacts/services'
-import { SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL } from 'src/modules/artefacts/constants/history-read-source'
+import {
+  SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL,
+  DUAL_WRITE_SYNC_WINDOW_MS
+} from 'src/modules/artefacts/constants/history-read-source'
+import { dedupeDualWrites } from './history/dedupe-dual-writes'
 
 interface LegacyTemplateValue {
   [key: string]: string[]
@@ -94,7 +98,8 @@ export class ApiService {
       model_id,
       artefact_tech_label,
       sum_artefact_id:
-        SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL[artefact_tech_label] ?? null
+        SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL[artefact_tech_label] ?? null,
+      cutover_at: null as string | null
     }
 
     let result = []
@@ -108,10 +113,13 @@ export class ApiService {
           cutover_at: null
         })
       ])
-      result = [
-        ...this.tagHistoryRows(sumResult, 'sum'),
-        ...this.tagHistoryRows(mrmResult, 'mrm')
-      ]
+      result = dedupeDualWrites(
+        [
+          ...this.tagHistoryRows(sumResult, 'sum'),
+          ...this.tagHistoryRows(mrmResult, 'mrm')
+        ],
+        DUAL_WRITE_SYNC_WINDOW_MS
+      )
     } else if (readSource === 'sum') {
       result = this.tagHistoryRows(
         await this.sumDatabaseService.query(
@@ -136,22 +144,34 @@ export class ApiService {
           artefact_tech_label
         )
 
-      result = cutoverAt
-        ? this.tagHistoryRows(
-            await this.mrmDatabaseService.query(getSumRmModelHistorySql, {
-              model_id,
-              artefact_tech_label,
-              cutover_at: cutoverAt
-            }),
-            'mrm'
-          )
-        : this.tagHistoryRows(
-            await this.sumDatabaseService.query(
-              getSumModelHistorySql,
-              sumHistoryParams
-            ),
-            'sum'
-          )
+      if (!cutoverAt) {
+        result = this.tagHistoryRows(
+          await this.sumDatabaseService.query(
+            getSumModelHistorySql,
+            sumHistoryParams
+          ),
+          'sum'
+        )
+      } else {
+        const [sumResult, mrmResult] = await Promise.all([
+          this.sumDatabaseService.query(getSumModelHistorySql, {
+            ...sumHistoryParams,
+            cutover_at: cutoverAt
+          }),
+          this.mrmDatabaseService.query(getSumRmModelHistorySql, {
+            model_id,
+            artefact_tech_label,
+            cutover_at: cutoverAt
+          })
+        ])
+        result = dedupeDualWrites(
+          [
+            ...this.tagHistoryRows(sumResult, 'sum'),
+            ...this.tagHistoryRows(mrmResult, 'mrm')
+          ],
+          DUAL_WRITE_SYNC_WINDOW_MS
+        )
+      }
     }
 
     const sortedResult = [...result].sort(
