@@ -6,7 +6,8 @@ const isHistoryReadSource = (value: string): value is HistoryReadSource =>
   (HISTORY_READ_SOURCES as readonly string[]).includes(value)
 
 const SUM_HISTORY_ARTEFACT_ID_BY_TECH_LABEL: Record<string, number> = {
-  ds_stream: 7
+  ds_stream: 7,
+  ds_department: 7
 }
 
 // Окно, в которое укладывается двойная запись одного и того же редактирования
