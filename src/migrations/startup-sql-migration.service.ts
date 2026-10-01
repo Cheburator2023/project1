@@ -42,6 +42,9 @@ import {
   repairRequestClosureArtefactsInSumSql,
   repairRequestClosureArtefactsInMrmSql
 } from './sql/019_repair_request_closure_artefacts'
+import { addAiPartnershipsDsStreamSql } from './sql/022_add_ai_partnerships_ds_stream'
+import { fixDsStreamSingleSelectSql } from './sql/023_fix_ds_stream_single_select'
+import { migrateDsStreamPartnershipsToAiRndSql } from './sql/024_migrate_ds_stream_partnerships_to_ai_rnd'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -169,6 +172,18 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '019_repair_request_closure_artefacts',
     sql: repairRequestClosureArtefactsInMrmSql
+  },
+  {
+    id: '022_add_ai_partnerships_ds_stream',
+    sql: addAiPartnershipsDsStreamSql
+  },
+  {
+    id: '023_fix_ds_stream_single_select',
+    sql: fixDsStreamSingleSelectSql
+  },
+  {
+    id: '024_migrate_ds_stream_partnerships_to_ai_rnd',
+    sql: migrateDsStreamPartnershipsToAiRndSql
   }
 ]
 
