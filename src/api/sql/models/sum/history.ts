@@ -22,8 +22,20 @@ INNER JOIN
     a_.artefact_type_id = at_.artefact_type_id
 WHERE
     ar_.model_id = :model_id
-AND
-    a_.artefact_tech_label = :artefact_tech_label
+AND (
+    (
+        :sum_artefact_id::int IS NOT NULL
+        AND a_.artefact_id = :sum_artefact_id
+    )
+    OR (
+        :sum_artefact_id::int IS NULL
+        AND a_.artefact_tech_label = :artefact_tech_label
+    )
+)
+AND (
+    :cutover_at::timestamptz IS NULL
+    OR ar_.effective_from < :cutover_at::timestamptz
+)
 ORDER BY
     ar_.artefact_id,
     av_.artefact_value_id

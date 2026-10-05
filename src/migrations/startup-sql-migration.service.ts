@@ -43,6 +43,8 @@ import {
   repairRequestClosureArtefactsInMrmSql
 } from './sql/019_repair_request_closure_artefacts'
 import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
+import { createArtefactHistorySourceSql } from './sql/020_create_artefact_history_source'
+import { backfillArtefactSyncCutoverSql } from './sql/021_backfill_artefact_sync_cutover'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -174,6 +176,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '020_backfill_usage_confirmation_desync',
     sql: backfillUsageConfirmationDesyncInMrmSql
+  },
+  {
+    id: '020_create_artefact_history_source',
+    sql: createArtefactHistorySourceSql
+  },
+  {
+    id: '021_backfill_artefact_sync_cutover',
+    sql: backfillArtefactSyncCutoverSql
   }
 ]
 
