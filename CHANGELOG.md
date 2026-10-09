@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.66.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.65.0...v1.66.0) (2026-10-09)
+
+
+### Features
+
+* Настроил логирование для управления DEBUG ([a0bd381](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a0bd381550f7b9f84bc565d3800a0d264006bdaf))
+
 # [1.65.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.64.1...v1.65.0) (2026-10-07)
 
 
