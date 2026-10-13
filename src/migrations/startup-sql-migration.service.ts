@@ -43,6 +43,15 @@ import {
   repairRequestClosureArtefactsInMrmSql
 } from './sql/019_repair_request_closure_artefacts'
 import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
+import {
+  clearEpic04Artefacts08102026InSumSql,
+  clearEpic04Artefacts08102026InMrmSql
+} from './sql/021_clear_epic_04_artefacts_08102026'
+import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
+import {
+  clearAdditionalModelArtefacts13102026InSumSql,
+  clearAdditionalModelArtefacts13102026InMrmSql
+} from './sql/023_clear_additional_model_artefacts_13102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -131,6 +140,18 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '019_repair_request_closure_artefacts',
     sql: repairRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InSumSql
+  },
+  {
+    id: '022_apply_model_state_corrections_08102026',
+    sql: applyModelStateCorrections08102026Sql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InSumSql
   }
 ]
 
@@ -174,6 +195,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '020_backfill_usage_confirmation_desync',
     sql: backfillUsageConfirmationDesyncInMrmSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InMrmSql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InMrmSql
   }
 ]
 
