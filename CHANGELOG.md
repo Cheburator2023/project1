@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.66.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.0...v1.66.1) (2026-10-13)
+
+
+### Bug Fixes
+
+* register migrations 021 and 022 and add migration 023 for model artefact cleanup ([28a4dc3](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/28a4dc38044d03cf8ccf513c7860715806c3be29))
+
 # [1.66.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.65.0...v1.66.0) (2026-10-09)
 
 
