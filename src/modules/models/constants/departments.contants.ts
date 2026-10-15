@@ -1,4 +1,4 @@
-const DEPARTMENTS = {
+export const DEPARTMENTS = {
   KIB_SMB: 'Управление моделирования КИБ и СМБ',
   PARTNERSHIPS_IT: 'Управление моделирования партнерств и ИТ-процессов',
   RB: 'Управление моделирования РБ',
@@ -6,7 +6,7 @@ const DEPARTMENTS = {
   PROCESS_FINANCIAL: 'Управление процессных и финансовых моделей'
 }
 
-const STREAMS = {
+export const STREAMS = {
   KIB_SMB: 'Разработка моделей для КМБ и КСБ',
   PARTNERSHIPS_IT_IT: 'Модели партнерств и платформы больших данных',
   PARTNERSHIPS_IT_RND: 'Моделирование RnD',
