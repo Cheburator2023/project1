@@ -459,15 +459,33 @@ export class ModelsService {
     models: Model[],
     formattedGroups: string[]
   ): Model[] {
-    const MIPM_STREAM_SUFFIX_TO_STREAM: Record<string, string> = {
-      kmbkcb: 'Разработка моделей для КМБ и КСБ',
-      rb: 'Моделирование РБ',
-      rnd: 'Моделирование RnD',
-      finmdl: 'Финансовое моделирование',
-      ai: 'AI-модели партнерств',
-      ptitpc: 'AI-модели партнерств'
+    // PRJ-COMMON-26: суффикс AD-группы -> СПИСОК допустимых меток «Стрим-исполнитель»
+    // (артефакт 2074). Значение может быть записано по-разному в разных контурах/БД
+    // («Моделирование КИБ и СМБ» / «Разработка моделей для КМБ и КСБ» /
+    // «Разработка моделей КМБ/КСБ», «Модели партнерств и платформы больших данных» /
+    // «AI-модели партнерств»), поэтому проверяем все варианты + нормализуем сравнение.
+    const MIPM_STREAM_SUFFIX_TO_STREAMS: Record<string, string[]> = {
+      kmbkcb: [
+        'Моделирование КИБ и СМБ',
+        'Разработка моделей для КМБ и КСБ',
+        'Разработка моделей КМБ/КСБ'
+      ],
+      rb: ['Моделирование РБ'],
+      rnd: ['Моделирование RnD'],
+      finmdl: ['Финансовое моделирование'],
+      ai: [
+        'Модели партнерств и платформы больших данных',
+        'AI-модели партнерств'
+      ],
+      ptitpc: [
+        'Модели партнерств и платформы больших данных',
+        'AI-модели партнерств'
+      ]
     }
     const MIPM_STREAM_SUFFIX_RE = /(?:^|_)(kmbkcb|rb|rnd|finmdl|ai|ptitpc)$/i
+    const normalizeStream = (s: string): string => {
+      return (s || '').trim().toLowerCase()
+    }
 
     const allowedStreams = new Set<string>()
 
@@ -478,17 +496,19 @@ export class ModelsService {
       // 1) Суффикс AD-группы (префикс стенда не учитывается)
       const suffixMatch = leaf.match(MIPM_STREAM_SUFFIX_RE)
       if (suffixMatch) {
-        const stream =
-          MIPM_STREAM_SUFFIX_TO_STREAM[suffixMatch[1].toLowerCase()]
-        if (stream) allowedStreams.add(stream)
+        const streams =
+          MIPM_STREAM_SUFFIX_TO_STREAMS[suffixMatch[1].toLowerCase()] || []
+        streams.forEach((stream) => allowedStreams.add(normalizeStream(stream)))
       }
 
       // 2) Департаментные группы → DEPARTMENT_TO_STREAM_MAPPING
       const mapped = DEPARTMENT_TO_STREAM_MAPPING[leaf] || []
-      mapped.forEach((stream) => allowedStreams.add(stream))
+      mapped.forEach((stream) => allowedStreams.add(normalizeStream(stream)))
     }
 
-    return models.filter((model) => allowedStreams.has(model.ds_stream))
+    return models.filter((model) =>
+      allowedStreams.has(normalizeStream(model.ds_stream))
+    )
   }
 
   /**
