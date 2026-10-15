@@ -1,5 +1,82 @@
 # Semantic Versioning Changelog
 
+## [1.66.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.0...v1.66.1) (2026-10-13)
+
+
+### Bug Fixes
+
+* register migrations 021 and 022 and add migration 023 for model artefact cleanup ([28a4dc3](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/28a4dc38044d03cf8ccf513c7860715806c3be29))
+
+# [1.66.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.65.0...v1.66.0) (2026-10-09)
+
+
+### Features
+
+* Настроил логирование для управления DEBUG ([a0bd381](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a0bd381550f7b9f84bc565d3800a0d264006bdaf))
+
+# [1.65.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.64.1...v1.65.0) (2026-10-07)
+
+
+### Bug Fixes
+
+* clear epic 04 artefacts and correct model stages and statuses ([b641ff5](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/b641ff559ff4e4d1de6175d1fe98d1b335ffcbbf))
+
+
+### Features
+
+* add moduleNameMapper to TypeScript configuration, remove outdated CSV file, and implement unit tests for model creation and quarterly confirmation services ([6a374c1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/6a374c14b287270126bc8708dc6ae1b6153ad740))
+* Поправил сообщение в логах ([b9bc3b0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/b9bc3b04ef375ba3bf2f2538f53da57c7b0eaf79))
+* Реализовал подключения к бд через TLS и mTLS, с обратной совместимостью ([26f207e](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/26f207ea175612db9aac7c9c23435114542f3bb7))
+
+## [1.64.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.64.0...v1.64.1) (2026-10-01)
+
+
+### Bug Fixes
+
+* дублирую usage в реестр при редактировании и чиню данные 2 моделей миграцией ([1977746](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/1977746f28f3b43cb3c25bf5eb514c8e8ec27c40))
+* изменил дату ([a88326b](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a88326b6d56a10fcaa8140b2a5f6dbe33e3a4bef))
+
+# [1.64.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.63.0...v1.64.0) (2026-09-29)
+
+
+### Bug Fixes
+
+* repair request closure artefact corrections ([574831c](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/574831cd6c66b3938f5bd7c7c32bc090d5954fe5))
+
+
+### Features
+
+* add SQL migration for correcting monitoring artefact labels ([bad490e](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/bad490e65116386b9894762977306049ce2a231d))
+* добавить поддержку валидации названия модели в сервисе квартального подтверждения ([591b213](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/591b21328ea6d97ae5b8260d9cde9f472bf4fede))
+
+# [1.63.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.62.0...v1.63.0) (2026-09-24)
+
+
+### Features
+
+* clear release dates and epic 04 and 12 attributes ([32ddf07](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/32ddf07fb2a68c3ec6784c0e93f80fbfd8351d2c))
+
+# [1.62.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.61.0...v1.62.0) (2026-09-22)
+
+
+### Features
+
+* correct model stages and statuses and clear validity and decommission date attributes ([075ca71](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/075ca711adc3c1daf9afc293c9a5b9214fcbc9c2))
+
+# [1.61.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.60.1...v1.61.0) (2026-09-16)
+
+
+### Features
+
+* add sum model state corrections and reset recalc queue attempts ([c9a1fae](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/c9a1fae75c6a716a8602e7c24c28f1b000a7f080))
+
+## [1.60.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.60.0...v1.60.1) (2026-09-14)
+
+
+### Bug Fixes
+
+* typo fix ([44f5b20](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/44f5b2068417afd28a10f72dbd23149bbbc21823))
+
 # [1.60.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.59.0...v1.60.0) (2026-09-10)
 
 

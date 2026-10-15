@@ -14,7 +14,45 @@ import {
   clearIntroductionDateArtefactInMrmSql,
   clearIntroductionDateArtefactInSumSql
 } from './sql/006_clear_introduction_date_artefact'
+import { enableImplementationDocSetFileEditingWithNullSql } from './sql/007_enable_implementation_doc_set_file_editing_with_null'
 import { restrictMipmArtefactRolesSql } from './sql/007_restrict_mipm_artefact_roles'
+import { correctBpmnInstancesSql } from './sql/008_correct_bpmn_instances'
+import { clearImplementationValidityInMrmSql } from './sql/009_clear_implementation_validity'
+import {
+  clearModelEpic12ArtefactsInMrmSql,
+  clearModelEpic12ArtefactsInSumSql
+} from './sql/010_clear_model_epic_12_artefacts'
+import { applyModelStateCorrections1661Sql } from './sql/011_apply_model_state_corrections_1661'
+import { resetAllModelRecalcAttemptsSql } from './sql/012_reset_all_model_recalc_attempts'
+import {
+  correctModelNamesInSumSql,
+  correctModelNamesInMrmSql
+} from './sql/013_correct_model_names'
+import { clearImplementationValidityInSumSql } from './sql/014_clear_implementation_validity_in_sum'
+import { applyModelStateCorrections21092026Sql } from './sql/015_apply_model_state_corrections_21092026'
+import {
+  clearModelDecommissionDateInSumSql,
+  clearModelDecommissionDateInMrmSql
+} from './sql/016_clear_model_decommission_date'
+import {
+  clearRequestClosureArtefactsInSumSql,
+  clearRequestClosureArtefactsInMrmSql
+} from './sql/017_clear_request_closure_artefacts_24092026'
+import { correctMonitoringArtefactLabelsSql } from './sql/018_correct_monitoring_artefact_labels'
+import {
+  repairRequestClosureArtefactsInSumSql,
+  repairRequestClosureArtefactsInMrmSql
+} from './sql/019_repair_request_closure_artefacts'
+import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
+import {
+  clearEpic04Artefacts08102026InSumSql,
+  clearEpic04Artefacts08102026InMrmSql
+} from './sql/021_clear_epic_04_artefacts_08102026'
+import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
+import {
+  clearAdditionalModelArtefacts13102026InSumSql,
+  clearAdditionalModelArtefacts13102026InMrmSql
+} from './sql/023_clear_additional_model_artefacts_13102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -59,6 +97,62 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '006_clear_introduction_date_artefact',
     sql: clearIntroductionDateArtefactInSumSql
+  },
+  {
+    id: '007_enable_implementation_doc_set_file_editing_with_null',
+    sql: enableImplementationDocSetFileEditingWithNullSql
+  },
+  {
+    id: '008_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql
+  },
+  {
+    id: '010_clear_model_epic_12_artefacts',
+    sql: clearModelEpic12ArtefactsInSumSql
+  },
+  {
+    id: '011_apply_model_state_corrections_1661',
+    sql: applyModelStateCorrections1661Sql
+  },
+  {
+    id: '012_reset_all_model_recalc_attempts',
+    sql: resetAllModelRecalcAttemptsSql
+  },
+  {
+    id: '013_correct_model_names',
+    sql: correctModelNamesInSumSql
+  },
+  {
+    id: '014_clear_implementation_validity_in_sum',
+    sql: clearImplementationValidityInSumSql
+  },
+  {
+    id: '015_apply_model_state_corrections_21092026',
+    sql: applyModelStateCorrections21092026Sql
+  },
+  {
+    id: '016_clear_model_decommission_date',
+    sql: clearModelDecommissionDateInSumSql
+  },
+  {
+    id: '017_clear_request_closure_artefacts_24092026',
+    sql: clearRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '019_repair_request_closure_artefacts',
+    sql: repairRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InSumSql
+  },
+  {
+    id: '022_apply_model_state_corrections_08102026',
+    sql: applyModelStateCorrections08102026Sql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InSumSql
   }
 ]
 
@@ -76,6 +170,46 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '007_restrict_mipm_artefact_roles',
     sql: restrictMipmArtefactRolesSql
+  },
+  {
+    id: '009_clear_implementation_validity',
+    sql: clearImplementationValidityInMrmSql
+  },
+  {
+    id: '010_clear_model_epic_12_artefacts',
+    sql: clearModelEpic12ArtefactsInMrmSql
+  },
+  {
+    id: '013_correct_model_names',
+    sql: correctModelNamesInMrmSql
+  },
+  {
+    id: '016_clear_model_decommission_date',
+    sql: clearModelDecommissionDateInMrmSql
+  },
+  {
+    id: '017_clear_request_closure_artefacts_24092026',
+    sql: clearRequestClosureArtefactsInMrmSql
+  },
+  {
+    id: '018_correct_monitoring_artefact_labels',
+    sql: correctMonitoringArtefactLabelsSql
+  },
+  {
+    id: '019_repair_request_closure_artefacts',
+    sql: repairRequestClosureArtefactsInMrmSql
+  },
+  {
+    id: '020_backfill_usage_confirmation_desync',
+    sql: backfillUsageConfirmationDesyncInMrmSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InMrmSql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InMrmSql
   }
 ]
 
@@ -110,11 +244,7 @@ export class StartupSqlMigrationService {
 
     for (const target of targets) {
       try {
-        await this.runForTarget(
-          target.name,
-          target.database,
-          target.migrations
-        )
+        await this.runForTarget(target.name, target.database, target.migrations)
       } catch (error) {
         this.logger.errorMessage(
           `${target.name} startup migration subsystem failed; application startup will continue`,
@@ -191,7 +321,9 @@ export class StartupSqlMigrationService {
           } catch (error) {
             this.logger.errorMessage(
               `Unable to release ${target} startup migration advisory lock`,
-              `ОшибкаОсвобожденияБлокировкиМигратора${this.targetEventSuffix(target)}`,
+              `ОшибкаОсвобожденияБлокировкиМигратора${this.targetEventSuffix(
+                target
+              )}`,
               this.toError(error),
               { target_database: target }
             )
@@ -332,12 +464,15 @@ export class StartupSqlMigrationService {
           }
         )
       } else {
-        this.logger.sys(`${target} startup migration skipped: already processed`, {
-          migration_id: migration.id,
-          checksum_sha256: migration.checksum,
-          stored_status: row?.status,
-          target_database: target
-        })
+        this.logger.sys(
+          `${target} startup migration skipped: already processed`,
+          {
+            migration_id: migration.id,
+            checksum_sha256: migration.checksum,
+            stored_status: row?.status,
+            target_database: target
+          }
+        )
       }
 
       return false
