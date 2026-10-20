@@ -52,6 +52,7 @@ import {
   clearAdditionalModelArtefacts13102026InSumSql,
   clearAdditionalModelArtefacts13102026InMrmSql
 } from './sql/023_clear_additional_model_artefacts_13102026'
+import { correctBpmnInstancesSql20102026 } from './sql/024_correct_bpmn_instances_20102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -152,6 +153,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '023_clear_additional_model_artefacts_13102026',
     sql: clearAdditionalModelArtefacts13102026InSumSql
+  },
+  {
+    id: '024_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql20102026
   }
 ]
 
