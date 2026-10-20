@@ -209,7 +209,7 @@ export class SumAllocationService
       const params: Record<string, unknown> = { model_id, gbl_id }
 
       if (percent !== null && percent !== undefined) {
-        sets.push("percentage = NULLIF(:percentage, '')")
+        sets.push("percentage = NULLIF(:percentage, '')::numeric")
         params.percentage = percent
       }
 
@@ -280,7 +280,7 @@ export class SumAllocationService
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO model_allocation_usage (model_id, allocation_id, percentage, comment)
-        VALUES (:model_id, :gbl_id, :percentage, :comment)
+        VALUES (:model_id, :gbl_id, NULLIF(:percentage, '')::numeric, :comment)
         RETURNING *;
         `,
         {

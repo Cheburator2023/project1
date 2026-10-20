@@ -202,7 +202,9 @@ export class MrmAllocationService
       const params: Record<string, unknown> = { model_id, gbl_id, creator }
 
       if (percent !== null && percent !== undefined) {
-        sets.push("allocation_percent = NULLIF(:allocation_percent, '')")
+        sets.push(
+          "allocation_percent = NULLIF(:allocation_percent, '')::numeric"
+        )
         params.allocation_percent = percent
       }
 
@@ -277,7 +279,7 @@ export class MrmAllocationService
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO models_allocation (model_id, gbl_id, allocation_percent, comment, create_date, update_date, creator)
-        VALUES (:model_id, :gbl_id, :allocation_percent, :comment, NOW(), NOW(), :creator)
+        VALUES (:model_id, :gbl_id, NULLIF(:allocation_percent, '')::numeric, :comment, NOW(), NOW(), :creator)
         RETURNING *;
         `,
         {
