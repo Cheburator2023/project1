@@ -60,6 +60,7 @@ import {
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
+import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
@@ -165,6 +166,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '025_clear_model_closure_artefacts_20102026',
     sql: clearModelClosureArtefacts20102026InSumSql
+  },
+    {
+    id: '026_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql22102026
   }
 ]
 
