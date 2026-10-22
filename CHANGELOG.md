@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.66.3](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.2...v1.66.3) (2026-10-22)
+
+
+### Bug Fixes
+
+* исправление bpmn_instances в рамках инцидентов ([3ff11b4](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/3ff11b43f7bf620c3aa2fe4f8404f7dbb44752bf))
+
 ## [1.66.2](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.1...v1.66.2) (2026-10-20)
 
 
