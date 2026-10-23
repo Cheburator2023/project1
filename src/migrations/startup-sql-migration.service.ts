@@ -49,7 +49,6 @@ import {
   clearEpic04Artefacts08102026InMrmSql
 } from './sql/021_clear_epic_04_artefacts_08102026'
 
-//TODO
 import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
 import {
   clearAdditionalModelArtefacts13102026InSumSql,
@@ -57,7 +56,6 @@ import {
 } from './sql/023_clear_additional_model_artefacts_13102026'
 import { correctBpmnInstancesSql20102026 } from './sql/024_correct_bpmn_instances_20102026'
 
-//TODO
 import {
   addAiPartnershipsDsStreamInMrmSql,
   addAiPartnershipsDsStreamInSumSql
@@ -166,7 +164,6 @@ const SUM_MIGRATIONS: Migration[] = [
     id: '021_clear_epic_04_artefacts_08102026',
     sql: clearEpic04Artefacts08102026InSumSql
   },
-    //TODO
   {
     id: '022_apply_model_state_corrections_08102026',
     sql: applyModelStateCorrections08102026Sql
@@ -179,7 +176,6 @@ const SUM_MIGRATIONS: Migration[] = [
     id: '023_clear_additional_model_artefacts_13102026',
     sql: clearAdditionalModelArtefacts13102026InSumSql
   },
-  //TODO
   {
     id: '024_correct_bpmn_instances',
     sql: correctBpmnInstancesSql20102026
@@ -192,7 +188,7 @@ const SUM_MIGRATIONS: Migration[] = [
     id: '025_clear_model_closure_artefacts_20102026',
     sql: clearModelClosureArtefacts20102026InSumSql
   },
-    {
+  {
     id: '026_correct_bpmn_instances',
     sql: correctBpmnInstancesSql22102026
   }
@@ -251,7 +247,6 @@ const MRM_MIGRATIONS: Migration[] = [
     id: '022_add_ai_partnerships_ds_stream',
     sql: addAiPartnershipsDsStreamInMrmSql
   },
-    //TODO
   {
     id: '023_clear_additional_model_artefacts_13102026',
     sql: clearAdditionalModelArtefacts13102026InMrmSql
@@ -301,11 +296,7 @@ export class StartupSqlMigrationService {
 
     for (const target of targets) {
       try {
-        await this.runForTarget(
-          target.name,
-          target.database,
-          target.migrations
-        )
+        await this.runForTarget(target.name, target.database, target.migrations)
       } catch (error) {
         this.logger.errorMessage(
           `${target.name} startup migration subsystem failed; application startup will continue`,
