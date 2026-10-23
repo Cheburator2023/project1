@@ -48,20 +48,34 @@ import {
   clearEpic04Artefacts08102026InSumSql,
   clearEpic04Artefacts08102026InMrmSql
 } from './sql/021_clear_epic_04_artefacts_08102026'
+
+//TODO
 import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
 import {
   clearAdditionalModelArtefacts13102026InSumSql,
   clearAdditionalModelArtefacts13102026InMrmSql
 } from './sql/023_clear_additional_model_artefacts_13102026'
 import { correctBpmnInstancesSql20102026 } from './sql/024_correct_bpmn_instances_20102026'
+
+//TODO
+import {
+  addAiPartnershipsDsStreamInMrmSql,
+  addAiPartnershipsDsStreamInSumSql
+} from './sql/022_add_ai_partnerships_ds_stream'
+import { fixDsStreamSingleSelectSql } from './sql/023_fix_ds_stream_single_select'
+import {
+  migrateDsStreamPartnershipsToAiRndInMrmSql,
+  migrateDsStreamPartnershipsToAiRndInSumSql
+} from './sql/024_migrate_ds_stream_partnerships_to_ai_rnd'
+
 import {
   clearModelClosureArtefacts20102026InSumSql,
   clearModelClosureArtefacts20102026InMrmSql
 } from './sql/025_clear_model_closure_artefacts_20102026'
+import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
-import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
@@ -152,17 +166,27 @@ const SUM_MIGRATIONS: Migration[] = [
     id: '021_clear_epic_04_artefacts_08102026',
     sql: clearEpic04Artefacts08102026InSumSql
   },
+    //TODO
   {
     id: '022_apply_model_state_corrections_08102026',
     sql: applyModelStateCorrections08102026Sql
   },
   {
+    id: '022_add_ai_partnerships_ds_stream',
+    sql: addAiPartnershipsDsStreamInSumSql
+  },
+  {
     id: '023_clear_additional_model_artefacts_13102026',
     sql: clearAdditionalModelArtefacts13102026InSumSql
   },
+  //TODO
   {
     id: '024_correct_bpmn_instances',
     sql: correctBpmnInstancesSql20102026
+  },
+  {
+    id: '024_migrate_ds_stream_partnerships_to_ai_rnd',
+    sql: migrateDsStreamPartnershipsToAiRndInSumSql
   },
   {
     id: '025_clear_model_closure_artefacts_20102026',
@@ -183,8 +207,6 @@ const MRM_MIGRATIONS: Migration[] = [
     id: '006_clear_introduction_date_artefact',
     sql: clearIntroductionDateArtefactInMrmSql
   },
-  // PRJ-COMMON-26: ограничение прав Бизнес-партнера (mipm/mipm_lead)
-  // через матрицу artefact_source_roles (allow-list)
   {
     id: '007_restrict_mipm_artefact_roles',
     sql: restrictMipmArtefactRolesSql
@@ -226,8 +248,21 @@ const MRM_MIGRATIONS: Migration[] = [
     sql: clearEpic04Artefacts08102026InMrmSql
   },
   {
+    id: '022_add_ai_partnerships_ds_stream',
+    sql: addAiPartnershipsDsStreamInMrmSql
+  },
+    //TODO
+  {
     id: '023_clear_additional_model_artefacts_13102026',
     sql: clearAdditionalModelArtefacts13102026InMrmSql
+  },
+  {
+    id: '023_fix_ds_stream_single_select',
+    sql: fixDsStreamSingleSelectSql
+  },
+  {
+    id: '024_migrate_ds_stream_partnerships_to_ai_rnd',
+    sql: migrateDsStreamPartnershipsToAiRndInMrmSql
   },
   {
     id: '025_clear_model_closure_artefacts_20102026',
@@ -266,7 +301,11 @@ export class StartupSqlMigrationService {
 
     for (const target of targets) {
       try {
-        await this.runForTarget(target.name, target.database, target.migrations)
+        await this.runForTarget(
+          target.name,
+          target.database,
+          target.migrations
+        )
       } catch (error) {
         this.logger.errorMessage(
           `${target.name} startup migration subsystem failed; application startup will continue`,
