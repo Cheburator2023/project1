@@ -12,8 +12,11 @@ export const SUM_ARTEFACT_ID_MAPPINGS = {
   output_table: 914,
   allocation_assessment_class: 915,
   allocation_assessment_parameters: 916,
-  // target: tech_label совпадает между SUM и MRMS, id=277
-  target: 277,
+  // target: id=60 (tech_label в SUM — target_variable). ВАЖНО: это НЕ id=277
+  // (tech_label в SUM у него буквально 'target', совпадает с MRMS по имени,
+  // но это другой, неиспользуемый артефакт — 0 записей вообще). Перепутали
+  // один раз из-за совпадения названия, как и с data_source_description.
+  target: 60,
   // data_source_description: в SUM это другой артефакт по tech_label —
   // datamart_desc ("Описание источника для разработки"), id=809. Не 103
   // (тот — "Основные источники данных", artefact_type=file_object_storage,
@@ -60,7 +63,7 @@ export const ARTEFACT_ID_TO_LABEL_MAPPINGS: Record<number, string> = {
   2661: 'allocation_assessment_class',
   916: 'allocation_assessment_parameters',
   2662: 'allocation_assessment_parameters',
-  277: 'target',
+  60: 'target',
   2043: 'target',
   809: 'data_source_description',
   2042: 'data_source_description'
