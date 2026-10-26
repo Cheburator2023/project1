@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { BaseAllocationService } from './base-allocation.service'
 import { IAllocationService } from '../interfaces'
@@ -202,6 +202,11 @@ export class MrmAllocationService
       const params: Record<string, unknown> = { model_id, gbl_id, creator }
 
       if (percent !== null && percent !== undefined) {
+        if (!/^\d+$/.test(String(percent).trim())) {
+          throw new BadRequestException(
+            `Allocation percentage must be an integer: ${percent}`
+          )
+        }
         sets.push(
           "allocation_percent = NULLIF(:allocation_percent, '')::numeric"
         )
@@ -276,6 +281,16 @@ export class MrmAllocationService
     })
 
     try {
+      // PRJ-COMMON-26: проценты аллокации должны быть целыми (0..100).
+      if (
+        percent !== null &&
+        percent !== undefined &&
+        !/^\d+$/.test(String(percent).trim())
+      ) {
+        throw new BadRequestException(
+          `Allocation percentage must be an integer: ${percent}`
+        )
+      }
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO models_allocation (model_id, gbl_id, allocation_percent, comment, create_date, update_date, creator)

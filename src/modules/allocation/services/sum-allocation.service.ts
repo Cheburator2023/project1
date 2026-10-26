@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
 import { BaseAllocationService } from './base-allocation.service'
 import { IAllocationService } from '../interfaces'
@@ -209,6 +209,11 @@ export class SumAllocationService
       const params: Record<string, unknown> = { model_id, gbl_id }
 
       if (percent !== null && percent !== undefined) {
+        if (!/^\d+$/.test(String(percent).trim())) {
+          throw new BadRequestException(
+            `Allocation percentage must be an integer: ${percent}`
+          )
+        }
         sets.push("percentage = NULLIF(:percentage, '')::numeric")
         params.percentage = percent
       }
@@ -277,6 +282,16 @@ export class SumAllocationService
     })
 
     try {
+      // PRJ-COMMON-26: проценты аллокации должны быть целыми (0..100).
+      if (
+        percent !== null &&
+        percent !== undefined &&
+        !/^\d+$/.test(String(percent).trim())
+      ) {
+        throw new BadRequestException(
+          `Allocation percentage must be an integer: ${percent}`
+        )
+      }
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO model_allocation_usage (model_id, allocation_id, percentage, comment)
