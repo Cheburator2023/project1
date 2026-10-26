@@ -70,10 +70,11 @@ import {
   clearModelClosureArtefacts20102026InSumSql,
   clearModelClosureArtefacts20102026InMrmSql
 } from './sql/025_clear_model_closure_artefacts_20102026'
-import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
+import { applyModelStateCorrections26102026Sql } from './sql/027_apply_model_state_corrections_26102026'
+import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
@@ -191,6 +192,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '026_correct_bpmn_instances',
     sql: correctBpmnInstancesSql22102026
+  },
+  {
+    id: '027_apply_model_state_corrections_26102026',
+    sql: applyModelStateCorrections26102026Sql
   }
 ]
 
@@ -296,7 +301,11 @@ export class StartupSqlMigrationService {
 
     for (const target of targets) {
       try {
-        await this.runForTarget(target.name, target.database, target.migrations)
+        await this.runForTarget(
+          target.name,
+          target.database,
+          target.migrations
+        )
       } catch (error) {
         this.logger.errorMessage(
           `${target.name} startup migration subsystem failed; application startup will continue`,
@@ -373,9 +382,7 @@ export class StartupSqlMigrationService {
           } catch (error) {
             this.logger.errorMessage(
               `Unable to release ${target} startup migration advisory lock`,
-              `ОшибкаОсвобожденияБлокировкиМигратора${this.targetEventSuffix(
-                target
-              )}`,
+              `ОшибкаОсвобожденияБлокировкиМигратора${this.targetEventSuffix(target)}`,
               this.toError(error),
               { target_database: target }
             )
