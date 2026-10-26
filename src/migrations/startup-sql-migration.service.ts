@@ -60,6 +60,7 @@ import {
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
+import { applyModelStateCorrections26102026Sql } from './sql/027_apply_model_state_corrections_26102026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
@@ -170,6 +171,10 @@ const SUM_MIGRATIONS: Migration[] = [
     {
     id: '026_correct_bpmn_instances',
     sql: correctBpmnInstancesSql22102026
+  },
+  {
+    id: '027_apply_model_state_corrections_26102026',
+    sql: applyModelStateCorrections26102026Sql
   }
 ]
 
