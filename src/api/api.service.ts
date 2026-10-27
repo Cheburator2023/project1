@@ -109,8 +109,7 @@ export class ApiService {
         this.sumDatabaseService.query(getSumModelHistorySql, sumHistoryParams),
         this.mrmDatabaseService.query(getSumRmModelHistorySql, {
           model_id,
-          artefact_tech_label,
-          cutover_at: null
+          artefact_tech_label
         })
       ])
       result = dedupeDualWrites(
@@ -132,8 +131,7 @@ export class ApiService {
       result = this.tagHistoryRows(
         await this.mrmDatabaseService.query(getSumRmModelHistorySql, {
           model_id,
-          artefact_tech_label,
-          cutover_at: null
+          artefact_tech_label
         }),
         'mrm'
       )
@@ -160,8 +158,7 @@ export class ApiService {
           }),
           this.mrmDatabaseService.query(getSumRmModelHistorySql, {
             model_id,
-            artefact_tech_label,
-            cutover_at: cutoverAt
+            artefact_tech_label
           })
         ])
         result = dedupeDualWrites(
