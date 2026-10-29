@@ -45,6 +45,8 @@ import {
 import { createArtefactHistorySourceSql } from './sql/020_create_artefact_history_source'
 import { backfillArtefactSyncCutoverSql } from './sql/021_backfill_artefact_sync_cutover'
 import { fixValidationHistorySourceToMrmSql } from './sql/022_fix_validation_history_source_to_mrm'
+import { fixSumRuleAttributesToMatchingTypeSql } from './sql/023_fix_sum_rule_attributes_to_matching_type'
+import { backfillArtefactSyncCutoverAnyCreatorSql } from './sql/024_backfill_artefact_sync_cutover_any_creator'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
@@ -184,6 +186,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '022_fix_validation_history_source_to_mrm',
     sql: fixValidationHistorySourceToMrmSql
+  },
+  {
+    id: '023_fix_sum_rule_attributes_to_matching_type',
+    sql: fixSumRuleAttributesToMatchingTypeSql
+  },
+  {
+    id: '024_backfill_artefact_sync_cutover_any_creator',
+    sql: backfillArtefactSyncCutoverAnyCreatorSql
   }
 ]
 

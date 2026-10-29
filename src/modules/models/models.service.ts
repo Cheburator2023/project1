@@ -628,6 +628,14 @@ export class ModelsService {
               case 'allocation_assessment_parameters':
               case 'model_risk_coefficient':
               case 'remove_decision':
+              case 'business_customer_departament':
+              case 'model_risk_type':
+              case 'model_indicator':
+              case 'assignment_contractor':
+              case 'rating_system_name':
+              case 'validity_approve':
+              case 'implementation_validity':
+              case 'calibration_method':
                 updatesBySource[MODEL_SOURCES.MRM].artefactsForUpdate.push({
                   model_id,
                   ...artefactItem,
