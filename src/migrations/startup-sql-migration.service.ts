@@ -61,6 +61,11 @@ import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
 import { applyModelStateCorrections26102026Sql } from './sql/027_apply_model_state_corrections_26102026'
+import {
+  correctIntroductionDates29102026InSumSql,
+  correctIntroductionDatesAndDecisions29102026InMrmSql
+} from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
+import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
@@ -175,6 +180,14 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '027_apply_model_state_corrections_26102026',
     sql: applyModelStateCorrections26102026Sql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDates29102026InSumSql
+  },
+  {
+    id: '029_apply_model_state_corrections_29102026',
+    sql: applyModelStateCorrections29102026Sql
   }
 ]
 
@@ -230,6 +243,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '025_clear_model_closure_artefacts_20102026',
     sql: clearModelClosureArtefacts20102026InMrmSql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDatesAndDecisions29102026InMrmSql
   }
 ]
 
