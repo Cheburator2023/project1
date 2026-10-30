@@ -47,9 +47,31 @@ import { backfillArtefactSyncCutoverSql } from './sql/021_backfill_artefact_sync
 import { fixValidationHistorySourceToMrmSql } from './sql/022_fix_validation_history_source_to_mrm'
 import { fixSumRuleAttributesToMatchingTypeSql } from './sql/023_fix_sum_rule_attributes_to_matching_type'
 import { backfillArtefactSyncCutoverAnyCreatorSql } from './sql/024_backfill_artefact_sync_cutover_any_creator'
+import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
+import {
+  clearEpic04Artefacts08102026InSumSql,
+  clearEpic04Artefacts08102026InMrmSql
+} from './sql/021_clear_epic_04_artefacts_08102026'
+import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
+import {
+  clearAdditionalModelArtefacts13102026InSumSql,
+  clearAdditionalModelArtefacts13102026InMrmSql
+} from './sql/023_clear_additional_model_artefacts_13102026'
+import { correctBpmnInstancesSql20102026 } from './sql/024_correct_bpmn_instances_20102026'
+import {
+  clearModelClosureArtefacts20102026InSumSql,
+  clearModelClosureArtefacts20102026InMrmSql
+} from './sql/025_clear_model_closure_artefacts_20102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
+import { applyModelStateCorrections26102026Sql } from './sql/027_apply_model_state_corrections_26102026'
+import {
+  correctIntroductionDates29102026InSumSql,
+  correctIntroductionDatesAndDecisions29102026InMrmSql
+} from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
+import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
+import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
@@ -135,6 +157,42 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '019_repair_request_closure_artefacts',
     sql: repairRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InSumSql
+  },
+  {
+    id: '022_apply_model_state_corrections_08102026',
+    sql: applyModelStateCorrections08102026Sql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InSumSql
+  },
+  {
+    id: '024_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql20102026
+  },
+  {
+    id: '025_clear_model_closure_artefacts_20102026',
+    sql: clearModelClosureArtefacts20102026InSumSql
+  },
+    {
+    id: '026_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql22102026
+  },
+  {
+    id: '027_apply_model_state_corrections_26102026',
+    sql: applyModelStateCorrections26102026Sql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDates29102026InSumSql
+  },
+  {
+    id: '029_apply_model_state_corrections_29102026',
+    sql: applyModelStateCorrections29102026Sql
   }
 ]
 
@@ -174,6 +232,26 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '019_repair_request_closure_artefacts',
     sql: repairRequestClosureArtefactsInMrmSql
+  },
+  {
+    id: '020_backfill_usage_confirmation_desync',
+    sql: backfillUsageConfirmationDesyncInMrmSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InMrmSql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InMrmSql
+  },
+  {
+    id: '025_clear_model_closure_artefacts_20102026',
+    sql: clearModelClosureArtefacts20102026InMrmSql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDatesAndDecisions29102026InMrmSql
   },
   {
     id: '020_create_artefact_history_source',
