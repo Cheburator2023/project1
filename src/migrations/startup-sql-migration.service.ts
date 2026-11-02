@@ -66,6 +66,7 @@ import {
   correctIntroductionDatesAndDecisions29102026InMrmSql
 } from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
 import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
+import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
@@ -247,6 +248,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
     sql: correctIntroductionDatesAndDecisions29102026InMrmSql
+  },
+  {
+    id: '030_repair_duplicate_implementation_decisions_02112026',
+    sql: repairDuplicateImplementationDecisions02112026InMrmSql
   }
 ]
 
