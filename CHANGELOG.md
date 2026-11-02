@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.66.6](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.5...v1.66.6) (2026-11-02)
+
+
+### Bug Fixes
+
+* add migration to resolve duplicate implementation decisions ([03d06ce](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/03d06ce9093822d70fdde8975693f22d5633a3a4))
+
 ## [1.66.5](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.4...v1.66.5) (2026-10-29)
 
 
