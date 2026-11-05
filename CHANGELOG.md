@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.68.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.67.1...v1.68.0) (2026-11-05)
+
+
+### Features
+
+* add migration to preserve rfd during model rollback ([69ea421](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/69ea42195eabe5d94007da8b07092798b7ca3c44))
+
 ## [1.67.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.67.0...v1.67.1) (2026-11-05)
 
 
