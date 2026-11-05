@@ -5,12 +5,13 @@ import {
   SUM_TABLES,
   ALWAYS_ALLOWED_ARTEFACTS,
   INTEGRATION_MODEL_ARTEFACTS,
-  INTEGRATION_MODEL_V30_ARTEFACTS,
+  INTEGRATION_MODEL_V12_ARTEFACTS,
   TEST_PREPROD_TRANSFER_PROD_ARTEFACTS,
   MODEL_FINAL_STATUSES,
   SPECIAL_SCHEMAS_VERSION_TAGS,
   ALWAYS_ALLOWED_TASKS,
-  MAPPED_ARTEFACTS
+  MAPPED_ARTEFACTS,
+  FAST_MODEL_PROCESS_V12_ARTEFACTS
 } from '../constants'
 import { IArtefactService } from '../interfaces'
 import { LoggerService } from 'src/system/logger/logger.service'
@@ -44,7 +45,9 @@ export class SumArtefactService
 
     try {
       const [model] = await this.databaseService.query(
-        `select * from models where model_id = :model_id`,
+        `select m.*, ms.status from models m 
+        left join model_status ms on m.model_id = ms.model_id and ms.effective_to = '9999-12-31 23:59:59'
+        where m.model_id = :model_id`,
         { model_id: modelId }
       )
 
@@ -53,10 +56,7 @@ export class SumArtefactService
       }
 
       // Если у модели финальный статус или статус не определён, проверяем входит ли схема процесса в исключения
-      if (
-        !model.model_status ||
-        MODEL_FINAL_STATUSES.includes(model.model_status)
-      ) {
+      if (!model.status || MODEL_FINAL_STATUSES.includes(model.status)) {
         // Получаем version tag схемы текущей модели через process instance
         const historyProcessInstances = 
           await this.camundaService.getHistoryProcessInstancesByModel(modelId)
@@ -79,6 +79,7 @@ export class SumArtefactService
             ]
           }
 
+          // Если модель была на процессе integration_model и версия процесса ниже 13
           const integrationModelProcess = historyProcessInstances.filter(
             (item) => item.processDefinitionKey === 'inegration_model'
           )
@@ -86,12 +87,29 @@ export class SumArtefactService
           if (
             integrationModelProcess.length &&
             integrationModelProcess[integrationModelProcess.length - 1]
-              .processDefinitionVersion < 30
+              .processDefinitionVersion <= 12
           ) {
             // Добавляем в исключения все отсутствующие в схеме артефакты
             artefactExceptions = [
               ...artefactExceptions,
-              ...INTEGRATION_MODEL_V30_ARTEFACTS,
+              ...INTEGRATION_MODEL_V12_ARTEFACTS,
+            ]
+          }
+
+          // Если модель была на процессе fast_model_process и версия процесса ниже 13
+          const fastModelProcess = historyProcessInstances.filter(
+            (item) => item.processDefinitionKey === 'fast_model_process'
+          )
+
+          if (
+            fastModelProcess.length &&
+            fastModelProcess[fastModelProcess.length - 1]
+              .processDefinitionVersion <= 12
+          ) {
+            // Добавляем в исключения все отсутствующие в схеме артефакты
+            artefactExceptions = [
+              ...artefactExceptions,
+              ...FAST_MODEL_PROCESS_V12_ARTEFACTS,
             ]
           }
         }
