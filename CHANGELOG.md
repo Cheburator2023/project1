@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.67.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.67.0...v1.67.1) (2026-11-05)
+
+
+### Bug Fixes
+
+* apply COMMON-178 artefact editing exceptions ([c794da6](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/c794da6b7572f3ca58b278961f979b5ab1e0c918))
+
 # [1.67.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.66.6...v1.67.0) (2026-11-05)
 
 
