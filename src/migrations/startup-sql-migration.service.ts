@@ -38,6 +38,7 @@ import {
   clearRequestClosureArtefactsInSumSql,
   clearRequestClosureArtefactsInMrmSql
 } from './sql/017_clear_request_closure_artefacts_24092026'
+import { insertIntoTasksArtefactsPsevdotaskRfd } from './sql/018_tasks_artefacts_insert_psevdotask_rfd'
 import { correctMonitoringArtefactLabelsSql } from './sql/018_correct_monitoring_artefact_labels'
 import {
   repairRequestClosureArtefactsInSumSql,
@@ -162,6 +163,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '017_clear_request_closure_artefacts_24092026',
     sql: clearRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '018_tasks_artefacts_insert_psevdotask_rfd',
+    sql: insertIntoTasksArtefactsPsevdotaskRfd
   },
   {
     id: '019_repair_request_closure_artefacts',
