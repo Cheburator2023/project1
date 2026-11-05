@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { BaseAllocationService } from './base-allocation.service'
 import { IAllocationService } from '../interfaces'
@@ -194,24 +194,45 @@ export class MrmAllocationService
     })
 
     try {
+      // Строим UPDATE динамически: поле передаётся, только если его
+      // действительно меняли. NULLIF(:x, '') превращает пустую строку в NULL
+      // (очистка поля), а отсутствие поля в SET — «не трогаем» (в отличие от
+      // COALESCE, который не умеет очищать).
+      const sets: string[] = []
+      const params: Record<string, unknown> = { model_id, gbl_id, creator }
+
+      if (percent !== null && percent !== undefined) {
+        if (!/^\d+$/.test(String(percent).trim())) {
+          throw new BadRequestException(
+            `Allocation percentage must be an integer: ${percent}`
+          )
+        }
+        sets.push(
+          "allocation_percent = NULLIF(:allocation_percent, '')::numeric"
+        )
+        params.allocation_percent = percent
+      }
+
+      if (comment !== null && comment !== undefined) {
+        sets.push("comment = NULLIF(:comment, '')")
+        params.comment = comment
+      }
+
+      if (!sets.length) {
+        return null
+      }
+
       const [allocationItem] = await this.databaseService.query(
         `
         UPDATE models_allocation
-        SET allocation_percent = COALESCE(:allocation_percent, allocation_percent),
-            comment            = COALESCE(:comment, comment),
+        SET ${sets.join(',\n            ')},
             update_date        = NOW(),
             creator            = :creator
         WHERE model_id = :model_id
           AND gbl_id = :gbl_id
         RETURNING *;
         `,
-        {
-          model_id,
-          gbl_id,
-          allocation_percent: percent,
-          comment,
-          creator
-        }
+        params
       )
 
       if (allocationItem) {
@@ -260,10 +281,20 @@ export class MrmAllocationService
     })
 
     try {
+      // PRJ-COMMON-26: проценты аллокации должны быть целыми (0..100).
+      if (
+        percent !== null &&
+        percent !== undefined &&
+        !/^\d+$/.test(String(percent).trim())
+      ) {
+        throw new BadRequestException(
+          `Allocation percentage must be an integer: ${percent}`
+        )
+      }
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO models_allocation (model_id, gbl_id, allocation_percent, comment, create_date, update_date, creator)
-        VALUES (:model_id, :gbl_id, :allocation_percent, :comment, NOW(), NOW(), :creator)
+        VALUES (:model_id, :gbl_id, NULLIF(:allocation_percent, '')::numeric, :comment, NOW(), NOW(), :creator)
         RETURNING *;
         `,
         {
