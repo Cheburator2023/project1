@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
 import { BaseAllocationService } from './base-allocation.service'
 import { IAllocationService } from '../interfaces'
@@ -201,21 +201,41 @@ export class SumAllocationService
     })
 
     try {
+      // Строим UPDATE динамически: поле передаётся, только если его
+      // действительно меняли. NULLIF(:x, '') превращает пустую строку в NULL
+      // (очистка поля), а отсутствие поля в SET — «не трогаем» (в отличие от
+      // COALESCE, который не умеет очищать).
+      const sets: string[] = []
+      const params: Record<string, unknown> = { model_id, gbl_id }
+
+      if (percent !== null && percent !== undefined) {
+        if (!/^\d+$/.test(String(percent).trim())) {
+          throw new BadRequestException(
+            `Allocation percentage must be an integer: ${percent}`
+          )
+        }
+        sets.push("percentage = NULLIF(:percentage, '')::numeric")
+        params.percentage = percent
+      }
+
+      if (comment !== null && comment !== undefined) {
+        sets.push("comment = NULLIF(:comment, '')")
+        params.comment = comment
+      }
+
+      if (!sets.length) {
+        return null
+      }
+
       const [allocationItem] = await this.databaseService.query(
         `
         UPDATE model_allocation_usage
-        SET percentage = COALESCE(:percentage, percentage),
-            comment    = COALESCE(:comment, comment)
+        SET ${sets.join(',\n            ')}
         WHERE model_id = :model_id
           AND allocation_id = :gbl_id
         RETURNING *;
         `,
-        {
-          model_id,
-          gbl_id,
-          percentage: percent,
-          comment
-        }
+        params
       )
 
       if (allocationItem) {
@@ -262,10 +282,20 @@ export class SumAllocationService
     })
 
     try {
+      // PRJ-COMMON-26: проценты аллокации должны быть целыми (0..100).
+      if (
+        percent !== null &&
+        percent !== undefined &&
+        !/^\d+$/.test(String(percent).trim())
+      ) {
+        throw new BadRequestException(
+          `Allocation percentage must be an integer: ${percent}`
+        )
+      }
       const [allocationItem] = await this.databaseService.query(
         `
         INSERT INTO model_allocation_usage (model_id, allocation_id, percentage, comment)
-        VALUES (:model_id, :gbl_id, :percentage, :comment)
+        VALUES (:model_id, :gbl_id, NULLIF(:percentage, '')::numeric, :comment)
         RETURNING *;
         `,
         {
