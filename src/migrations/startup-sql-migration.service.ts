@@ -82,6 +82,10 @@ import {
 import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
+import {
+  artefactsTeamsUpdateSumSql06112026,
+  artefactsTeamsUpdateMrmSql06112026
+} from './sql/031_artefacts_teams_update_06112026'
 
 type Migration = {
   id: string
@@ -215,6 +219,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '029_apply_model_state_corrections_29102026',
     sql: applyModelStateCorrections29102026Sql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateSumSql06112026
   }
 ]
 
@@ -294,6 +302,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '030_repair_duplicate_implementation_decisions_02112026',
     sql: repairDuplicateImplementationDecisions02112026InMrmSql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateMrmSql06112026
   }
 ]
 
