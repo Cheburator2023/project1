@@ -67,8 +67,10 @@ import {
 } from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
 import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
-import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
+import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
+import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
+import { addDigitalAssistantAndPersonalDataToDadmTemplateSql } from './sql/033_add_digital_assistant_and_personal_data_to_dadm_template'
 
 type Migration = {
   id: string
@@ -257,6 +259,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '030_repair_duplicate_implementation_decisions_02112026',
     sql: repairDuplicateImplementationDecisions02112026InMrmSql
+  },
+  {
+    id: '032_add_digital_assistant_and_personal_data_artefacts_mrms',
+    sql: addDigitalAssistantAndPersonalDataArtefactsInMrmSql
+  },
+  {
+    id: '033_add_digital_assistant_and_personal_data_to_dadm_template',
+    sql: addDigitalAssistantAndPersonalDataToDadmTemplateSql
   }
 ]
 

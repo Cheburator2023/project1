@@ -1,21 +1,3 @@
-// COMMON-148 (T1): СУМ. Атрибуты «Цифровой помощник» и «Наличие персональных данных по модели».
-//
-// Реестр ID (вопрос владельца №2 закрыт, риск принят — ревью Т1 п.5):
-//   922  artefact digital_assistant  («Цифровой помощник»)
-//   923  artefact personal_data_flg  («Наличие персональных данных по модели»)
-//
-// Формат хранения (ревью Т1 п.3): boolean-паттерн СУМ — строка 'true'/'false' в
-// ARTEFACT_STRING_VALUE, словарь ARTEFACT_VALUES не создаётся; «Да»/«Нет» — только отображение.
-//
-// Дефолт «Нет» (ревью Т1 п.2): DB-default (ARTEFACT_DEFAULT_VALUE) не используется —
-// для новых моделей значение 'false' проставляет СУМ-backend (applyCreationDefaults, тикет T2);
-// для существующих моделей поле пустое до первого редактирования (backfill отменён владельцем).
-//
-// ARTEFACT_CONTEXT (ревью Т1 п.8): информационное поле ('ds_lead, ds' — целевые роли),
-// права редактирования определяет userCanWrite, а не контекст.
-//
-// Защита вставок (ревью Т1 п.4): unique-констрейнта на artefact_tech_label нет (только pkey
-// по artefact_id) — конфликт ID/tech_label даёт явный EXCEPTION, повторный прогон — no-op.
 const addDigitalAssistantAndPersonalDataArtefactsInSumSql: string = `
 DO $$
 BEGIN
