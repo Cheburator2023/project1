@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.69.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.68.0...v1.69.0) (2026-11-17)
+
+
+### Features
+
+* typo feat ([b9b90bd](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/b9b90bd1ff412a8153ec1fc8c2b22b74de804d7a))
+
 # [1.68.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.67.1...v1.68.0) (2026-11-05)
 
 
