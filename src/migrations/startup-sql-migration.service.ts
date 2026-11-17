@@ -300,6 +300,7 @@ const MRM_MIGRATIONS: Migration[] = [
 const ADVISORY_LOCK_NAMESPACE = 1404
 const ADVISORY_LOCK_ID = 1
 
+
 @Injectable()
 export class StartupSqlMigrationService {
   constructor(
