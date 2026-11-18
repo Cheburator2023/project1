@@ -86,6 +86,9 @@ import {
   artefactsTeamsUpdateSumSql06112026,
   artefactsTeamsUpdateMrmSql06112026
 } from './sql/031_artefacts_teams_update_06112026'
+import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
+import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
+import { addDigitalAssistantAndPersonalDataToDadmTemplateSql } from './sql/033_add_digital_assistant_and_personal_data_to_dadm_template'
 
 type Migration = {
   id: string
@@ -223,6 +226,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '031_artefacts_teams_update_06112026',
     sql: artefactsTeamsUpdateSumSql06112026
+  },
+  {
+    id: '031_add_digital_assistant_and_personal_data_artefacts',
+    sql: addDigitalAssistantAndPersonalDataArtefactsInSumSql
   }
 ]
 
@@ -306,6 +313,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '031_artefacts_teams_update_06112026',
     sql: artefactsTeamsUpdateMrmSql06112026
+  },
+  {
+    id: '032_add_digital_assistant_and_personal_data_artefacts_mrms',
+    sql: addDigitalAssistantAndPersonalDataArtefactsInMrmSql
+  },
+  {
+    id: '033_add_digital_assistant_and_personal_data_to_dadm_template',
+    sql: addDigitalAssistantAndPersonalDataToDadmTemplateSql
   }
 ]
 
