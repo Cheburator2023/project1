@@ -42,10 +42,17 @@ export const INTEGRATION_MODEL_ARTEFACTS = [
   'final_version_spec'
 ]
 
-export const INTEGRATION_MODEL_V30_ARTEFACTS = [
+export const INTEGRATION_MODEL_V12_ARTEFACTS = [
   'allocation_assessment_parameters',
   'allocation_assessment_class',
   'output_table'
+]
+
+export const FAST_MODEL_PROCESS_V12_ARTEFACTS = [
+  'allocation_assessment_parameters',
+  'allocation_assessment_class',
+  'output_table',
+  'customer_model_id'
 ]
 
 export const TEST_PREPROD_TRANSFER_PROD_ARTEFACTS = [

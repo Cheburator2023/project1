@@ -15,6 +15,7 @@ import {
   clearIntroductionDateArtefactInSumSql
 } from './sql/006_clear_introduction_date_artefact'
 import { enableImplementationDocSetFileEditingWithNullSql } from './sql/007_enable_implementation_doc_set_file_editing_with_null'
+import { restrictMipmArtefactRolesSql } from './sql/007_restrict_mipm_artefact_roles'
 import { correctBpmnInstancesSql } from './sql/008_correct_bpmn_instances'
 import { clearImplementationValidityInMrmSql } from './sql/009_clear_implementation_validity'
 import {
@@ -37,17 +38,50 @@ import {
   clearRequestClosureArtefactsInSumSql,
   clearRequestClosureArtefactsInMrmSql
 } from './sql/017_clear_request_closure_artefacts_24092026'
+import { insertIntoTasksArtefactsPsevdotaskRfd } from './sql/018_tasks_artefacts_insert_psevdotask_rfd'
 import { correctMonitoringArtefactLabelsSql } from './sql/018_correct_monitoring_artefact_labels'
 import {
   repairRequestClosureArtefactsInSumSql,
   repairRequestClosureArtefactsInMrmSql
 } from './sql/019_repair_request_closure_artefacts'
 import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
-import { createArtefactHistorySourceSql } from './sql/020_create_artefact_history_source'
-import { backfillArtefactSyncCutoverSql } from './sql/021_backfill_artefact_sync_cutover'
+import {
+  clearEpic04Artefacts08102026InSumSql,
+  clearEpic04Artefacts08102026InMrmSql
+} from './sql/021_clear_epic_04_artefacts_08102026'
+
+import { applyModelStateCorrections08102026Sql } from './sql/022_apply_model_state_corrections_08102026'
+import {
+  clearAdditionalModelArtefacts13102026InSumSql,
+  clearAdditionalModelArtefacts13102026InMrmSql
+} from './sql/023_clear_additional_model_artefacts_13102026'
+import { correctBpmnInstancesSql20102026 } from './sql/024_correct_bpmn_instances_20102026'
+
+import {
+  addAiPartnershipsDsStreamInMrmSql,
+  addAiPartnershipsDsStreamInSumSql
+} from './sql/022_add_ai_partnerships_ds_stream'
+import { fixDsStreamSingleSelectSql } from './sql/023_fix_ds_stream_single_select'
+import {
+  migrateDsStreamPartnershipsToAiRndInMrmSql,
+  migrateDsStreamPartnershipsToAiRndInSumSql
+} from './sql/024_migrate_ds_stream_partnerships_to_ai_rnd'
+
+import {
+  clearModelClosureArtefacts20102026InSumSql,
+  clearModelClosureArtefacts20102026InMrmSql
+} from './sql/025_clear_model_closure_artefacts_20102026'
 import { LoggerService } from 'src/system/logger/logger.service'
 import { MrmDatabaseService } from 'src/system/mrm-database/database.service'
 import { SumDatabaseService } from 'src/system/sum-database/database.service'
+import { applyModelStateCorrections26102026Sql } from './sql/027_apply_model_state_corrections_26102026'
+import {
+  correctIntroductionDates29102026InSumSql,
+  correctIntroductionDatesAndDecisions29102026InMrmSql
+} from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
+import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
+import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
+import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
@@ -131,8 +165,56 @@ const SUM_MIGRATIONS: Migration[] = [
     sql: clearRequestClosureArtefactsInSumSql
   },
   {
+    id: '018_tasks_artefacts_insert_psevdotask_rfd',
+    sql: insertIntoTasksArtefactsPsevdotaskRfd
+  },
+  {
     id: '019_repair_request_closure_artefacts',
     sql: repairRequestClosureArtefactsInSumSql
+  },
+  {
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InSumSql
+  },
+  {
+    id: '022_apply_model_state_corrections_08102026',
+    sql: applyModelStateCorrections08102026Sql
+  },
+  {
+    id: '022_add_ai_partnerships_ds_stream',
+    sql: addAiPartnershipsDsStreamInSumSql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InSumSql
+  },
+  {
+    id: '024_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql20102026
+  },
+  {
+    id: '024_migrate_ds_stream_partnerships_to_ai_rnd',
+    sql: migrateDsStreamPartnershipsToAiRndInSumSql
+  },
+  {
+    id: '025_clear_model_closure_artefacts_20102026',
+    sql: clearModelClosureArtefacts20102026InSumSql
+  },
+  {
+    id: '026_correct_bpmn_instances',
+    sql: correctBpmnInstancesSql22102026
+  },
+  {
+    id: '027_apply_model_state_corrections_26102026',
+    sql: applyModelStateCorrections26102026Sql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDates29102026InSumSql
+  },
+  {
+    id: '029_apply_model_state_corrections_29102026',
+    sql: applyModelStateCorrections29102026Sql
   }
 ]
 
@@ -144,6 +226,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '006_clear_introduction_date_artefact',
     sql: clearIntroductionDateArtefactInMrmSql
+  },
+  {
+    id: '007_restrict_mipm_artefact_roles',
+    sql: restrictMipmArtefactRolesSql
   },
   {
     id: '009_clear_implementation_validity',
@@ -178,17 +264,42 @@ const MRM_MIGRATIONS: Migration[] = [
     sql: backfillUsageConfirmationDesyncInMrmSql
   },
   {
-    id: '020_create_artefact_history_source',
-    sql: createArtefactHistorySourceSql
+    id: '021_clear_epic_04_artefacts_08102026',
+    sql: clearEpic04Artefacts08102026InMrmSql
   },
   {
-    id: '021_backfill_artefact_sync_cutover',
-    sql: backfillArtefactSyncCutoverSql
+    id: '022_add_ai_partnerships_ds_stream',
+    sql: addAiPartnershipsDsStreamInMrmSql
+  },
+  {
+    id: '023_clear_additional_model_artefacts_13102026',
+    sql: clearAdditionalModelArtefacts13102026InMrmSql
+  },
+  {
+    id: '023_fix_ds_stream_single_select',
+    sql: fixDsStreamSingleSelectSql
+  },
+  {
+    id: '024_migrate_ds_stream_partnerships_to_ai_rnd',
+    sql: migrateDsStreamPartnershipsToAiRndInMrmSql
+  },
+  {
+    id: '025_clear_model_closure_artefacts_20102026',
+    sql: clearModelClosureArtefacts20102026InMrmSql
+  },
+  {
+    id: '028_correct_introduction_dates_and_implementation_decisions_29102026',
+    sql: correctIntroductionDatesAndDecisions29102026InMrmSql
+  },
+  {
+    id: '030_repair_duplicate_implementation_decisions_02112026',
+    sql: repairDuplicateImplementationDecisions02112026InMrmSql
   }
 ]
 
 const ADVISORY_LOCK_NAMESPACE = 1404
 const ADVISORY_LOCK_ID = 1
+
 
 @Injectable()
 export class StartupSqlMigrationService {
@@ -440,12 +551,15 @@ export class StartupSqlMigrationService {
           }
         )
       } else {
-        this.logger.sys(`${target} startup migration skipped: already processed`, {
-          migration_id: migration.id,
-          checksum_sha256: migration.checksum,
-          stored_status: row?.status,
-          target_database: target
-        })
+        this.logger.sys(
+          `${target} startup migration skipped: already processed`,
+          {
+            migration_id: migration.id,
+            checksum_sha256: migration.checksum,
+            stored_status: row?.status,
+            target_database: target
+          }
+        )
       }
 
       return false

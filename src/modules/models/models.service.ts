@@ -35,6 +35,8 @@ import {
 import {
   BUSINESS_CUSTOMER_DEPARTMENT_MAPPING,
   DEPARTMENT_TO_STREAM_MAPPING,
+  DEPARTMENTS,
+  STREAMS,
   parseBusinessCustomerDepartments,
   pseudoArtefacts
 } from './constants'
@@ -431,31 +433,159 @@ export class ModelsService {
       )
     }
 
-    // Если пользователь входит в группы /ds или /ds/ds_lead
-    if (
-      formattedGroups.includes('/ds') ||
-      formattedGroups.includes('/ds/ds_lead')
-    ) {
-      // Извлекаем последние сегменты групп
-      const userDepartments = formattedGroups
-        .filter((group) => group.startsWith('/departament'))
-        .map((group) => group.split('/').pop() || '')
+    if (this.isDsUserGroup(formattedGroups)) {
+      const userDepartments =
+          this.extractDsDepartmentsFromGroups(formattedGroups)
 
-      const userStreams = userDepartments.flatMap((department) => {
-        return DEPARTMENT_TO_STREAM_MAPPING[department] || []
-      })
+      const userStreams = userDepartments.flatMap(
+          (department) => DEPARTMENT_TO_STREAM_MAPPING[department] || []
+      )
 
       return models.filter((model) => {
         const modelStream = model.ds_stream
 
         return (
-          userStreams.includes(modelStream) ||
-          userDepartments.includes(modelStream)
+            userStreams.includes(modelStream) ||
+            userDepartments.includes(modelStream)
         )
       })
     }
 
+    if (formattedGroups.some((group) => group.includes('mipm_stream'))) {
+      return this.filterModelsByMipmStream(models, formattedGroups)
+    }
+
     return models
+  }
+
+  private filterModelsByMipmStream(
+      models: Model[],
+      formattedGroups: string[]
+  ): Model[] {
+    // PRJ-COMMON-26: суффикс AD-группы -> допустимые значения «Стрим-исполнитель»
+    // (артефакт 2074). В БД встречаются КАК метки стримов, ТАК И названия
+    // департаментов (Keycloak-маппер добавляет в groups и название департамента,
+    // и /departament/<название>), поэтому фильтруем по обоим вариантам
+    // + нормализуем сравнение (trim, lowercase).
+    const MIPM_STREAM_SUFFIX_MAP: Record<
+        string,
+        { streams: string[]; department: string }
+        > = {
+      kmbkcb: {
+        streams: [STREAMS.KIB_SMB],
+        department: DEPARTMENTS.KIB_SMB
+      },
+      rb: { streams: [STREAMS.RB], department: DEPARTMENTS.RB },
+      rnd: {
+        streams: [STREAMS.PARTNERSHIPS_IT_RND],
+        department: DEPARTMENTS.ML_ALGORITHMS
+      },
+      finmdl: {
+        streams: [STREAMS.PROCESS_FINANCIAL],
+        department: DEPARTMENTS.PROCESS_FINANCIAL
+      },
+      ai: {
+        streams: ['AI-модели партнерств'],
+        department: 'AI-модели партнерств'
+      },
+      ptitpc: {
+        streams: [STREAMS.PARTNERSHIPS_IT_IT],
+        department: DEPARTMENTS.PARTNERSHIPS_IT
+      }
+    }
+    const MIPM_STREAM_SUFFIX_RE = /(?:^|_)(kmbkcb|rb|rnd|finmdl|ai|ptitpc)$/i
+    const normalizeStream = (s: string): string => {
+      return (s || '').trim().toLowerCase()
+    }
+
+    const allowedStreams = new Set<string>()
+
+    for (const group of formattedGroups) {
+      const leaf = group.split('/').pop()?.trim() || ''
+      if (!leaf) continue
+
+      // 1) Суффикс AD-группы (префикс стенда не учитывается)
+      const suffixMatch = leaf.match(MIPM_STREAM_SUFFIX_RE)
+      if (suffixMatch) {
+        const entry = MIPM_STREAM_SUFFIX_MAP[suffixMatch[1].toLowerCase()]
+        if (entry) {
+          entry.streams.forEach((stream) =>
+              allowedStreams.add(normalizeStream(stream))
+          )
+          if (entry.department) {
+            allowedStreams.add(normalizeStream(entry.department))
+          }
+        }
+      }
+
+      // 2) Департаментные группы → DEPARTMENT_TO_STREAM_MAPPING
+      //    (Keycloak-маппер добавляет название департамента и /departament/<...>)
+      const mapped = DEPARTMENT_TO_STREAM_MAPPING[leaf] || []
+      if (mapped.length > 0) {
+        allowedStreams.add(normalizeStream(leaf))
+        mapped.forEach((stream) => allowedStreams.add(normalizeStream(stream)))
+      }
+    }
+
+    return models.filter((model) =>
+        allowedStreams.has(normalizeStream(model.ds_stream))
+    )
+  }
+
+  private isDsUserGroup(groups: string[]): boolean {
+    return groups.some(
+        (group) =>
+            group === 'ds' ||
+            group === '/ds' ||
+            group === 'ds_lead' ||
+            group === '/ds/ds_lead' ||
+            group.endsWith('/ds_lead')
+    )
+  }
+
+  private extractDsDepartmentsFromGroups(groups: string[]): string[] {
+    const mappingKeys = Object.keys(DEPARTMENT_TO_STREAM_MAPPING)
+
+    const fromPaths = groups
+        .filter(
+            (group) =>
+                group.startsWith('/departament') &&
+                !group.startsWith('/departament_business_customer')
+        )
+        .map((group) => group.split('/').pop() || '')
+        .filter(Boolean)
+
+    const fromFlat = groups.filter((group) => mappingKeys.includes(group))
+
+    return [...new Set([...fromPaths, ...fromFlat])]
+  }
+
+  /**
+   * Ограничивает видимость моделей по «Стрим-исполнитель» (model.ds_stream).
+   * Стримы пользователя определяются из департаментных групп (/departament/…)
+   * через DEPARTMENT_TO_STREAM_MAPPING.
+   */
+  private filterModelsByUserStreams(
+      models: Model[],
+      formattedGroups: string[]
+  ): Model[] {
+    // Извлекаем последние сегменты департаментных групп
+    const userDepartments = formattedGroups
+        .filter((group) => group.startsWith('/departament'))
+        .map((group) => group.split('/').pop() || '')
+
+    const userStreams = userDepartments.flatMap((department) => {
+      return DEPARTMENT_TO_STREAM_MAPPING[department] || []
+    })
+
+    return models.filter((model) => {
+      const modelStream = model.ds_stream
+
+      return (
+          userStreams.includes(modelStream) ||
+          userDepartments.includes(modelStream)
+      )
+    })
   }
 
   private isBasicInfoArtefact(label) {
