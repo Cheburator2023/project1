@@ -82,6 +82,7 @@ import {
 import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { deactivateDuplicateModelIndicatorValuesSql } from './sql/031_deactivate_duplicate_model_indicator_values'
+import { disableModelIndicatorEditingInSumSql } from './sql/032_disable_model_indicator_editing_in_sum'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
@@ -216,6 +217,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '029_apply_model_state_corrections_29102026',
     sql: applyModelStateCorrections29102026Sql
+  },
+  {
+    id: '032_disable_model_indicator_editing_in_sum',
+    sql: disableModelIndicatorEditingInSumSql
   }
 ]
 
