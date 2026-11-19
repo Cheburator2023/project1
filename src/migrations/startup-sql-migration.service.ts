@@ -87,6 +87,14 @@ import {
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 import { backfillAssessmentValueIdsInMrmSql } from './sql/032_backfill_assessment_value_ids'
+import {
+  clearModelIntroductionDateInSumSql,
+  clearModelIntroductionDateInMrmSql
+} from './sql/033_clear_model_introduction_date'
+import {
+  clearRequest17112026ArtefactsInSumSql,
+  clearRequest17112026ArtefactsInMrmSql
+} from './sql/034_clear_request_17112026_artefacts'
 
 type Migration = {
   id: string
@@ -229,6 +237,14 @@ const SUM_MIGRATIONS: Migration[] = [
     id: '031_seed_recalibration_model_statuses',
     sql: seedRecalibrationModelStatusesInSumSql,
     mrmInput: recalibrationModelMetadataInput
+  },
+  {
+    id: '033_clear_model_introduction_date',
+    sql: clearModelIntroductionDateInSumSql
+  },
+  {
+    id: '034_clear_request_17112026_artefacts',
+    sql: clearRequest17112026ArtefactsInSumSql
   }
 ]
 
@@ -312,6 +328,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '032_backfill_assessment_value_ids',
     sql: backfillAssessmentValueIdsInMrmSql
+  },
+  {
+    id: '033_clear_model_introduction_date',
+    sql: clearModelIntroductionDateInMrmSql
+  },
+  {
+    id: '034_clear_request_17112026_artefacts',
+    sql: clearRequest17112026ArtefactsInMrmSql
   }
 ]
 
