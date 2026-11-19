@@ -86,6 +86,7 @@ import {
 } from './sql/031_seed_recalibration_model_statuses'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
+import { backfillAssessmentValueIdsInMrmSql } from './sql/032_backfill_assessment_value_ids'
 
 type Migration = {
   id: string
@@ -307,6 +308,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '030_repair_duplicate_implementation_decisions_02112026',
     sql: repairDuplicateImplementationDecisions02112026InMrmSql
+  },
+  {
+    id: '032_backfill_assessment_value_ids',
+    sql: backfillAssessmentValueIdsInMrmSql
   }
 ]
 
