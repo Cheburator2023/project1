@@ -42,6 +42,15 @@ export class ModelMergeService {
             sumModel['system_model_id'] === mrmModel['system_model_id']
         )
         if (sumMatch) {
+          if (sumMatch.is_recalibration_state_only) {
+            return {
+              ...mrmModel,
+              model_stage: sumMatch.model_stage,
+              model_status: sumMatch.model_status,
+              model_stage_history: sumMatch.model_stage_history,
+              model_status_history: sumMatch.model_status_history
+            }
+          }
           return await this.mergePair(sumMatch, mrmModel, filterDate, options)
         }
         return mrmModel
@@ -50,13 +59,17 @@ export class ModelMergeService {
 
     const uniqueSum = sumModels.filter(
       (sumModel) =>
+        !sumModel.is_recalibration_state_only &&
         !mrmModels.some(
           (mrmModel) =>
             mrmModel['system_model_id'] === sumModel['system_model_id']
         )
     )
 
-    return [...combined, ...uniqueSum]
+    return [...combined, ...uniqueSum].map((model) => {
+      const { is_recalibration_state_only, ...card } = model
+      return card
+    })
   }
 
   /**

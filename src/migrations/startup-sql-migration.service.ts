@@ -80,12 +80,20 @@ import {
   correctIntroductionDatesAndDecisions29102026InMrmSql
 } from './sql/028_correct_introduction_dates_and_implementation_decisions_29102026'
 import { applyModelStateCorrections29102026Sql } from './sql/029_apply_model_state_corrections_29102026'
+import {
+  recalibrationModelMetadataInput,
+  seedRecalibrationModelStatusesInSumSql
+} from './sql/031_seed_recalibration_model_statuses'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 
 type Migration = {
   id: string
   sql: string
+  mrmInput?: {
+    sql: string
+    values: string[][]
+  }
 }
 
 type MigrationDatabase = {
@@ -215,6 +223,11 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '029_apply_model_state_corrections_29102026',
     sql: applyModelStateCorrections29102026Sql
+  },
+  {
+    id: '031_seed_recalibration_model_statuses',
+    sql: seedRecalibrationModelStatusesInSumSql,
+    mrmInput: recalibrationModelMetadataInput
   }
 ]
 
@@ -350,10 +363,13 @@ export class StartupSqlMigrationService {
     database: MigrationDatabase,
     targetMigrations: Migration[]
   ): Promise<void> {
-    const migrations = targetMigrations.map((migration) => ({
-      ...migration,
-      checksum: createHash('sha256').update(migration.sql).digest('hex')
-    }))
+    const migrations = targetMigrations.map((migration) => {
+      const hash = createHash('sha256').update(migration.sql)
+      if (migration.mrmInput) {
+        hash.update(JSON.stringify(migration.mrmInput))
+      }
+      return { ...migration, checksum: hash.digest('hex') }
+    })
 
     await database.withClient(async (client) => {
       let lockAcquired = false
@@ -442,6 +458,18 @@ export class StartupSqlMigrationService {
 
     try {
       await client.query('BEGIN')
+      if (migration.mrmInput) {
+        const { sql, values } = migration.mrmInput
+        const payload = await this.mrmDatabase.withClient(async (source) => {
+          const result = await source.query<{ payload: string }>(sql, values)
+          return result.rows[0].payload
+        })
+        // Параметр доступен только в текущей транзакции СУМ.
+        await client.query(
+          "SELECT set_config('mrms_migration.mrm_input', $1, true)",
+          [payload]
+        )
+      }
       await client.query(migration.sql)
 
       const result = await client.query(
