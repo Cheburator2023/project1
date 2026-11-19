@@ -60,7 +60,8 @@ export class ModelDisplayModeService {
   isCreationError(model: DisplayModeModel): boolean {
     return (
       model.model_source === MODEL_SOURCES.MRM &&
-      model.delete_status === MODEL_STATUS.CREATION_ERROR
+      (model.delete_status === MODEL_STATUS.CREATION_ERROR ||
+        model.model_status === MODEL_STATUS.CREATION_ERROR)
     )
   }
 
