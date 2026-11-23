@@ -207,7 +207,7 @@ ON m_.model_id = allocation_data.allocation_model_id
                            STRING_AGG((CASE WHEN ar_.artefact_id = 921 THEN av_.artefact_value ELSE NULL END)::Varchar, ','
                                       ORDER BY ar_.artefact_value_id)                           AS deploy_system
                     FROM artefact_realizations ar_
-                             INNER JOIN artefact_values av_ ON ar_.artefact_value_id = av_.artefact_value_id AND av_.is_active_flg = '1'
+                             INNER JOIN artefact_values av_ ON ar_.artefact_value_id = av_.artefact_value_id
                     WHERE ar_.artefact_id IN (173, 6, 67, 73, 918, 919, 921)
                       AND ar_.effective_to = TO_TIMESTAMP('9999-12-31 23:59:59', 'YYYY-MM-DD HH24:MI:SS')
                     GROUP BY ar_.model_id) clsf_ ON m_.model_id = clsf_.model_id

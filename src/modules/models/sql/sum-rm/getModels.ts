@@ -136,7 +136,7 @@ LEFT JOIN (
         STRING_AGG((CASE WHEN ar.artefact_id = 2665 THEN av.artefact_value ELSE NULL END)::Varchar, ',' ORDER BY ar.artefact_value_id) AS deploy_team,
         STRING_AGG((CASE WHEN ar.artefact_id = 2682 THEN av.artefact_value ELSE NULL END)::Varchar, ',' ORDER BY ar.artefact_value_id) AS deploy_system
     FROM artefact_realizations_new ar
-    INNER JOIN artefact_values av ON ar.artefact_value_id = av.artefact_value_id AND av.is_active_flg = '1'
+    INNER JOIN artefact_values av ON ar.artefact_value_id = av.artefact_value_id
     WHERE
     (
         :filter_date::date IS NULL
