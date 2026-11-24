@@ -95,6 +95,7 @@ import {
   clearRequest17112026ArtefactsInSumSql,
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
+import { loadProjectRef23112026InSumSql } from './sql/036_load_project_ref_23112026'
 
 type Migration = {
   id: string
@@ -245,6 +246,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '036_load_project_ref_23112026',
+    sql: loadProjectRef23112026InSumSql
   }
 ]
 
