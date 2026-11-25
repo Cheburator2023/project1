@@ -95,6 +95,10 @@ import {
   clearRequest17112026ArtefactsInSumSql,
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
+import {
+  addTzsprdsBusinessCustomerDepartmentsInSumSql,
+  addTzsprdsBusinessCustomerDepartmentsInMrmSql
+} from './sql/037_add_tzsprds_business_customer_departments'
 
 type Migration = {
   id: string
@@ -245,6 +249,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInSumSql
   }
 ]
 
@@ -336,6 +344,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInMrmSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInMrmSql
   }
 ]
 
