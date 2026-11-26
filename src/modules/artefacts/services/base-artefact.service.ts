@@ -327,7 +327,7 @@ export abstract class BaseArtefactService implements IArtefactService {
       const artefactValues: ArtefactValueEntity[] =
         await this.getArtefactValues(artefact.artefact_id)
       const latestArtefactRealizations: ArtefactRealizationEntity[] | null =
-        await this.getLatestArtefactRealizations(model_id, artefact.artefact_id)
+        await this.getActiveArtefactRealizations(model_id, artefact.artefact_id)
 
       const newArr = artefact_string_value.map((item, index) => {
         const resolvedArtefactValueId = this.resolveArtefactValueId(
@@ -479,8 +479,11 @@ export abstract class BaseArtefactService implements IArtefactService {
         artefactValues
       )
 
-      const latestArtefactRealization: ArtefactRealizationEntity | null =
-        await this.getLatestArtefactRealization(model_id, artefact.artefact_id)
+      const allActiveRealizations = await this.getActiveArtefactRealizations(
+        model_id,
+        artefact.artefact_id
+      )
+      const latestArtefactRealization = allActiveRealizations?.[0] ?? null
 
       this.logger.info(
         'Artefact update parameters resolved',
@@ -495,11 +498,6 @@ export abstract class BaseArtefactService implements IArtefactService {
       )
 
       if (isMultiFill) {
-        const allActiveRealizations = await this.getLatestArtefactRealizations(
-          model_id,
-          artefact.artefact_id
-        )
-
         if (
           allActiveRealizations &&
           allActiveRealizations.length === 1 &&
@@ -792,12 +790,12 @@ export abstract class BaseArtefactService implements IArtefactService {
     }
   }
 
-  async getLatestArtefactRealizations(
+  async getActiveArtefactRealizations(
     model_id: string,
     artefact_id: ArtefactEntity['artefact_id']
   ): Promise<ArtefactRealizationEntity[] | null> {
     this.logger.info(
-      'Getting latest artefact realizations',
+      'Getting active artefact realizations',
       'ПолучениеПоследнихРеализацийАртефакта',
       {
         model_id,
@@ -814,7 +812,8 @@ export abstract class BaseArtefactService implements IArtefactService {
         FROM ${this.artefactRealizationsTableName}
         WHERE model_id = :model_id
               AND artefact_id = :artefact_id
-          AND EFFECTIVE_TO = TO_TIMESTAMP('9999-12-3123:59:59','YYYY-MM-DDHH24:MI:SS');
+          AND EFFECTIVE_TO = TO_TIMESTAMP('9999-12-3123:59:59','YYYY-MM-DDHH24:MI:SS')
+        ORDER BY effective_from DESC;
         `,
         {
           model_id,
@@ -823,7 +822,7 @@ export abstract class BaseArtefactService implements IArtefactService {
       )
 
       this.logger.info(
-        'Latest artefact realizations retrieved',
+        'Active artefact realizations retrieved',
         'ПоследниеРеализацииАртефактаПолучены',
         {
           model_id,
@@ -835,7 +834,7 @@ export abstract class BaseArtefactService implements IArtefactService {
       return artefactRealizations.length ? artefactRealizations : null
     } catch (error) {
       this.logger.error(
-        'Error getting latest artefact realizations',
+        'Error getting active artefact realizations',
         'ОшибкаПолученияПоследнихРеализацийАртефакта',
         error,
         {
@@ -867,12 +866,12 @@ export abstract class BaseArtefactService implements IArtefactService {
         ? latestArtefactRealization.artefact_value_id === null
           ? `AND artefact_value_id IS NULL`
           : `AND artefact_value_id = :artefact_value_id`
-        : `AND artefact_string_value = :artefact_string_value`
+        : `AND artefact_string_value IS NOT DISTINCT FROM :artefact_string_value`
 
       const queryParams = {
         model_id: latestArtefactRealization.model_id,
         artefact_id: latestArtefactRealization.artefact_id,
-        ...(latestArtefactRealization.artefact_value_id !== null
+        ...(isSelectType && latestArtefactRealization.artefact_value_id !== null
           ? { artefact_value_id: latestArtefactRealization.artefact_value_id }
           : {}),
         ...(isSelectType
@@ -889,6 +888,7 @@ export abstract class BaseArtefactService implements IArtefactService {
         SET effective_to = CURRENT_TIMESTAMP(0)
         WHERE model_id = :model_id
           AND artefact_id = :artefact_id
+          AND effective_to = TO_TIMESTAMP('9999-12-31 23:59:59', 'YYYY-MM-DD HH24:MI:SS')
           ${conditions}
         `,
         queryParams

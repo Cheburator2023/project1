@@ -1,5 +1,14 @@
 # Semantic Versioning Changelog
 
+## [1.69.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.0...v1.69.1) (2026-11-19)
+
+
+### Bug Fixes
+
+* clear the release date and model artefacts ([3350250](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/3350250189980ceb4bb3f76d67ceea572b1daf9f))
+* preserve artefact history and backfill assessment value ([0bfed0a](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/0bfed0af13224155ae19ad93c6ee210fc9c60438))
+* seed recalibration models and status overrides ([81cecf2](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/81cecf23a1f4f26f52602cb01d88cbd7a28f8e92))
+
 # [1.69.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.68.0...v1.69.0) (2026-11-17)
 
 
