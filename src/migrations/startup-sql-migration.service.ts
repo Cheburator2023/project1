@@ -100,6 +100,7 @@ import {
   clearRequest17112026ArtefactsInSumSql,
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
+import { backfillDevelopingReportFromAnalizeTextInSumSql } from './sql/035_backfill_developing_report_from_analize_text'
 
 type Migration = {
   id: string
@@ -250,6 +251,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '035_backfill_developing_report_from_analize_text',
+    sql: backfillDevelopingReportFromAnalizeTextInSumSql
   }
 ]
 

@@ -16,7 +16,6 @@ import { ModelServiceFactory } from './factories'
 import { ModelMergeService } from './services/model-merge.service'
 import { ModelDefaultsService } from './services/model-defaults.service'
 import { ModelMergePrefetchService } from './services/model-merge-prefetch.service'
-
 @Module({
   providers: [
     ModelServiceFactory,
