@@ -1,5 +1,18 @@
 # Semantic Versioning Changelog
 
+# [1.70.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.1...v1.70.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* доработки теста для истории цифрового помощника ([ebda324](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/ebda3247489ecd58656aa7110e57aaa53c6433a3))
+
+
+### Features
+
+* добавление новых полей ЦП и персональные данные ([f1ffd82](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f1ffd82459bbb55c5a73f78b48ceb85143d95773))
+* добавление новых полей ЦП и персональные данные ([f84552f](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f84552f9f7798ae9ef8b57a27f19ba664513472b))
+
 ## [1.69.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.0...v1.69.1) (2026-11-19)
 
 
