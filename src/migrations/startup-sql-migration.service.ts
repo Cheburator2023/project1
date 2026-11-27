@@ -101,6 +101,10 @@ import {
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
 import { backfillDevelopingReportFromAnalizeTextInSumSql } from './sql/035_backfill_developing_report_from_analize_text'
+import {
+  addTzsprdsBusinessCustomerDepartmentsInSumSql,
+  addTzsprdsBusinessCustomerDepartmentsInMrmSql
+} from './sql/037_add_tzsprds_business_customer_departments'
 
 type Migration = {
   id: string
@@ -255,6 +259,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '035_backfill_developing_report_from_analize_text',
     sql: backfillDevelopingReportFromAnalizeTextInSumSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInSumSql
   }
 ]
 
@@ -366,6 +374,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '024_backfill_artefact_sync_cutover_any_creator',
     sql: backfillArtefactSyncCutoverAnyCreatorSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInMrmSql
   }
 ]
 
