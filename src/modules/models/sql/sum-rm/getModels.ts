@@ -295,7 +295,9 @@ LEFT JOIN (
         MAX(CASE WHEN artefact_id = 2678 THEN artefact_string_value ELSE NULL END) AS model_data_07k_control,
         MAX(CASE WHEN artefact_id = 2679 THEN artefact_string_value ELSE NULL END) AS model_data_07k_control_epic,
         MAX(CASE WHEN artefact_id = 2680 THEN artefact_string_value ELSE NULL END) AS model_data_control_date,
-        MAX(CASE WHEN artefact_id = 2681 THEN artefact_string_value ELSE NULL END) AS check_objects_count
+        MAX(CASE WHEN artefact_id = 2681 THEN artefact_string_value ELSE NULL END) AS check_objects_count,
+        MAX(CASE WHEN artefact_id = 2683 THEN artefact_string_value ELSE NULL END) AS digital_assistant,
+        MAX(CASE WHEN artefact_id = 2684 THEN artefact_string_value ELSE NULL END) AS personal_data_flg
     FROM (
         SELECT
             artefact_realizations_new.model_id,
