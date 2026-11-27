@@ -44,6 +44,11 @@ import {
   repairRequestClosureArtefactsInSumSql,
   repairRequestClosureArtefactsInMrmSql
 } from './sql/019_repair_request_closure_artefacts'
+import { createArtefactHistorySourceSql } from './sql/020_create_artefact_history_source'
+import { backfillArtefactSyncCutoverSql } from './sql/021_backfill_artefact_sync_cutover'
+import { fixValidationHistorySourceToMrmSql } from './sql/022_fix_validation_history_source_to_mrm'
+import { fixSumRuleAttributesToMatchingTypeSql } from './sql/023_fix_sum_rule_attributes_to_matching_type'
+import { backfillArtefactSyncCutoverAnyCreatorSql } from './sql/024_backfill_artefact_sync_cutover_any_creator'
 import { backfillUsageConfirmationDesyncInMrmSql } from './sql/020_backfill_usage_confirmation_desync'
 import {
   clearEpic04Artefacts08102026InSumSql,
@@ -102,6 +107,11 @@ import {
 import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
 import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
 import { addDigitalAssistantAndPersonalDataToDadmTemplateSql } from './sql/033_add_digital_assistant_and_personal_data_to_dadm_template'
+import { backfillDevelopingReportFromAnalizeTextInSumSql } from './sql/035_backfill_developing_report_from_analize_text'
+import {
+  addTzsprdsBusinessCustomerDepartmentsInSumSql,
+  addTzsprdsBusinessCustomerDepartmentsInMrmSql
+} from './sql/037_add_tzsprds_business_customer_departments'
 
 type Migration = {
   id: string
@@ -260,6 +270,14 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '035_backfill_developing_report_from_analize_text',
+    sql: backfillDevelopingReportFromAnalizeTextInSumSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInSumSql
   }
 ]
 
@@ -363,6 +381,30 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInMrmSql
+  },
+  {
+    id: '020_create_artefact_history_source',
+    sql: createArtefactHistorySourceSql
+  },
+  {
+    id: '021_backfill_artefact_sync_cutover',
+    sql: backfillArtefactSyncCutoverSql
+  },
+  {
+    id: '022_fix_validation_history_source_to_mrm',
+    sql: fixValidationHistorySourceToMrmSql
+  },
+  {
+    id: '023_fix_sum_rule_attributes_to_matching_type',
+    sql: fixSumRuleAttributesToMatchingTypeSql
+  },
+  {
+    id: '024_backfill_artefact_sync_cutover_any_creator',
+    sql: backfillArtefactSyncCutoverAnyCreatorSql
+  },
+  {
+    id: '037_add_tzsprds_business_customer_departments',
+    sql: addTzsprdsBusinessCustomerDepartmentsInMrmSql
   }
 ]
 
