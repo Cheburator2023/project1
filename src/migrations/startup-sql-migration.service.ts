@@ -86,6 +86,9 @@ import {
 } from './sql/031_seed_recalibration_model_statuses'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
+import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
+import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
+import { addDigitalAssistantAndPersonalDataToDadmTemplateSql } from './sql/033_add_digital_assistant_and_personal_data_to_dadm_template'
 import { backfillAssessmentValueIdsInMrmSql } from './sql/032_backfill_assessment_value_ids'
 import {
   clearModelIntroductionDateInSumSql,
@@ -235,6 +238,10 @@ const SUM_MIGRATIONS: Migration[] = [
     sql: applyModelStateCorrections29102026Sql
   },
   {
+    id: '031_add_digital_assistant_and_personal_data_artefacts',
+    sql: addDigitalAssistantAndPersonalDataArtefactsInSumSql
+  },
+  {
     id: '031_seed_recalibration_model_statuses',
     sql: seedRecalibrationModelStatusesInSumSql,
     mrmInput: recalibrationModelMetadataInput
@@ -325,6 +332,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '030_repair_duplicate_implementation_decisions_02112026',
     sql: repairDuplicateImplementationDecisions02112026InMrmSql
+  },
+  {
+    id: '032_add_digital_assistant_and_personal_data_artefacts_mrms',
+    sql: addDigitalAssistantAndPersonalDataArtefactsInMrmSql
+  },
+  {
+    id: '033_add_digital_assistant_and_personal_data_to_dadm_template',
+    sql: addDigitalAssistantAndPersonalDataToDadmTemplateSql
   },
   {
     id: '032_backfill_assessment_value_ids',

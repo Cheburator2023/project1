@@ -65,6 +65,8 @@ SELECT m_.model_id                                                              
        dm_.buiseness_process_name,
        dm_.prom_datamart_name,
        dm_.assignment_contractor,
+       dm_.digital_assistant,
+       dm_.personal_data_flg,
        model_status_hist.status                                                                      AS model_status,
        null                                                                                          AS delete_status,
        activeBpmnInstance.bpmn_instance_name                                                         AS bpmn_key,
@@ -300,13 +302,16 @@ ON m_.model_id = allocation_data.allocation_model_id
                            MAX(CASE WHEN ARTEFACT_ID = 917 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS project_ref,
                            MAX(CASE WHEN ARTEFACT_ID = 920 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS runtime_subsystem,
                            MAX(CASE WHEN ARTEFACT_ID = 59 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS buiseness_process_name,
-                           MAX(CASE WHEN ARTEFACT_ID = 240 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS prom_datamart_name
+                           MAX(CASE WHEN ARTEFACT_ID = 240 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS prom_datamart_name,
+                           MAX(CASE WHEN ARTEFACT_ID = 922 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS digital_assistant,
+                           MAX(CASE WHEN ARTEFACT_ID = 923 THEN ARTEFACT_STRING_VALUE ELSE NULL END) AS personal_data_flg
                      FROM artefact_realizations
                      WHERE effective_to = TO_TIMESTAMP('9999-12-31 23:59:59', 'YYYY-MM-DD HH24:MI:SS')
                       AND artefact_id IN (7, 72, 786, 787, 788, 789, 33, 34, 59, 240, 687,
                                           790, 781, 788, 871, 794, 795, 796, 797,
                                           123, 888, 803, 811, 812, 820, 821, 823, 839, 840, 873,
-                                          867, 868, 869, 870, 898, 899, 900, 69, 67, 905, 914, 915, 916, 917, 920)
+                                          867, 868, 869, 870, 898, 899, 900, 69, 67, 905, 914, 915, 916, 917, 920,
+                                          922, 923)
                       AND (
                             :filter_date::Date IS NULL
                             OR DATE_TRUNC('day', effective_from)::Date <= TO_DATE(CAST(:filter_date AS Varchar(4000)), 'YYYY-MM-DD')
