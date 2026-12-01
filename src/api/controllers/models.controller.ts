@@ -8,7 +8,8 @@ import {
   Req,
   Res,
   ParseArrayPipe,
-  HttpStatus
+  HttpStatus,
+  HttpException
 } from '@nestjs/common'
 import { ApiTags, ApiOperation, ApiResponse, ApiBody } from '@nestjs/swagger'
 import { ModelsService } from 'src/modules/models/models.service'
@@ -250,6 +251,7 @@ export class ModelsController {
 
       return response.status(HttpStatus.ACCEPTED).json(result)
     } catch (error) {
+      if (error instanceof HttpException) throw error
       const duration = Date.now() - startTime
 
       if (error.message.includes('timed out')) {

@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   Inject,
   forwardRef
@@ -63,6 +64,7 @@ import { randomUUID } from 'crypto'
 import { sql as parentSumRmModel } from 'src/api/sql/models/sum-rm/parent'
 import { sql as createModel } from 'src/api/sql/models/sum-rm/create'
 import { sql as newArtefacts } from 'src/api/sql/artefacts/new'
+import { getModelEdits, validateActiveModel } from './rules/model-editing'
 import { ModelEntity } from './entities'
 
 interface ArtefactUpdateDto {
@@ -253,6 +255,7 @@ export class ModelsService {
 
   async modelCreate(artefacts: ModelCreateDto[], user) {
     const model_id = randomUUID()
+    const edits = getModelEdits(artefacts, user.groups)
     let model_version = '1'
     let addParentArtefactsQueryParams
 
@@ -282,20 +285,10 @@ export class ModelsService {
         { parent_model_id }
       )
 
-      // находим версию родительской модели
-      const { root_model_id, parent_model_version } = parentModels.reduce(
-        (prev, curr) => {
-          if (
-            !prev.parent_model_version ||
-            prev.parent_model_version < curr.parent_model_version
-          )
-            return curr
-          return prev
-        },
-        {}
-      )
-
-      model_version = String(Number(parent_model_version) + 1)
+      const numericVersions = parentModels
+        .map(({ parent_model_version }) => Number(parent_model_version))
+        .filter(Number.isSafeInteger)
+      model_version = String(numericVersions.reduce((max, version) => Math.max(max, version), 0) + 1)
 
       const parentArtefacts = await this.mrmDatabaseService.query(
         "SELECT * FROM artefact_realizations_new WHERE model_id = :parent_model_id  AND effective_to = TO_TIMESTAMP('9999-12-31 23:59:59','YYYY-MM-DD HH24:MI:SS')",
@@ -312,6 +305,10 @@ export class ModelsService {
         })
       )
     }
+
+    if (typeof edits.model_version === 'string') model_version = edits.model_version
+    const [parent] = parent_model_id ? await this.fetchAndMergeModels(null, parent_model_id) : []
+    validateActiveModel({ ...parent, ...edits })
 
     const createModelQueryParams = {
       model_id,
@@ -340,7 +337,7 @@ export class ModelsService {
         artefact_value_id: null
       },
       ...artefacts.filter(
-        (artefact) => artefact.artefact_tech_label !== 'model_name'
+        (artefact) => !['model_name', 'model_version'].includes(artefact.artefact_tech_label)
       )
     ].map((artefact) => ({ ...artefact, model_id, creator: user.username }))
 
@@ -660,6 +657,7 @@ export class ModelsService {
           modelsUsageForUpdate: []
         }
       }
+      const versionsForUpdate: Array<{ model_id: string; model_version: string }> = []
       const formattedModelsArtefacts = this.mergeArtefacts(modelsArtefacts)
 
       for (const modelItem of formattedModelsArtefacts) {
@@ -668,8 +666,25 @@ export class ModelsService {
         modelSource = model_source
         const updates = updatesBySource[model_source]
 
-        // Trust the initial model_source value from the request
-        // If model_source is 'sum', it means this model originally came from SUM
+        const edits = getModelEdits(artefacts, user.groups)
+        if ('model_version' in edits || 'developing_report' in edits || edits.active_model === '1') {
+          const [current] = await this.fetchAndMergeModels(null, model_id)
+          if (!current) throw new BadRequestException('Модель не найдена')
+          if (typeof edits.model_version === 'string') {
+            if (
+              model_source !== MODEL_SOURCES.MRM ||
+              current.model_source !== MODEL_SOURCES.MRM ||
+              await this.sumModelService.getModelById(model_id)
+            ) {
+              throw new ForbiddenException('Версия модели из СУМ доступна только для чтения')
+            }
+            if (current.model_version !== edits.model_version) {
+              versionsForUpdate.push({ model_id, model_version: edits.model_version })
+            }
+          }
+          validateActiveModel({ ...current, ...edits })
+        }
+
         const isOriginalSumModel = model_source === MODEL_SOURCES.SUM
 
         if (isOriginalSumModel) {
@@ -803,6 +818,14 @@ export class ModelsService {
             }
           }
         }
+      }
+
+      for (const version of versionsForUpdate) {
+        await this.mrmDatabaseService.query(
+          'UPDATE models_new SET model_version = :model_version WHERE model_id = :model_id',
+          version
+        )
+        await this.mrmModelService.updateUpdateDate({ model_id: version.model_id, creator })
       }
 
       await this.executeDatabaseUpdates(

@@ -3,6 +3,7 @@ import { ArtefactServiceFactory } from './factories'
 import { UpdateArtefactDto } from './dto'
 import { MODEL_SOURCES } from 'src/system/common'
 import { ModelServiceFactory } from 'src/modules/models/factories'
+import { canEditSurmVersion } from '../models/rules/model-editing'
 import { UserType } from 'src/decorators'
 import { EnrichedArtefact } from './entities'
 import { ArtefactExecutionContextService } from './services'
@@ -70,7 +71,16 @@ export class ArtefactService {
     const artefactService = this.artefactServiceFactory.getService(
       MODEL_SOURCES.MRM
     )
-    return await artefactService.getArtefactWithPermissions(user)
+    const { data } = await artefactService.getArtefactWithPermissions(user)
+    return {
+      data: data.filter((item) => item.artefact_tech_label !== 'model_version_validation')
+        .map((item) => item.artefact_tech_label === 'model_version' ? {
+          ...item,
+          is_edit_flg: '1',
+          is_editable_by_role_sum: '0',
+          is_editable_by_role_sum_rm: canEditSurmVersion(user.groups) ? '1' : '0'
+        } : item)
+    }
   }
 
   async getBlockListByModel(modelId: string): Promise<{ data: string[] }> {
