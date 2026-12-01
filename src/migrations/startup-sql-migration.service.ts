@@ -109,6 +109,7 @@ import {
   addTzsprdsBusinessCustomerDepartmentsInMrmSql
 } from './sql/037_add_tzsprds_business_customer_departments'
 import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validator_developing_report_sum_rm'
+import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 
 type Migration = {
   id: string
@@ -398,6 +399,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '038_grant_validator_developing_report_sum_rm',
     sql: grantValidatorDevelopingReportSumRmSql
+  },
+  {
+    id: '039_add_digital_assistant_history_source',
+    sql: addDigitalAssistantHistorySourceSql
   }
 ]
 
