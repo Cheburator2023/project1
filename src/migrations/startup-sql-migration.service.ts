@@ -98,6 +98,7 @@ import {
   clearRequest17112026ArtefactsInSumSql,
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
+import { correctBpmnInstancesSql02122026 } from './sql/038_correct_bpmn_instances_02122026'
 
 type Migration = {
   id: string
@@ -252,6 +253,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '038_correct_bpmn_instances_02122026',
+    sql: correctBpmnInstancesSql02122026
   }
 ]
 
