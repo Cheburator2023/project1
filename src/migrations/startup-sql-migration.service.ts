@@ -112,6 +112,7 @@ import {
   addTzsprdsBusinessCustomerDepartmentsInSumSql,
   addTzsprdsBusinessCustomerDepartmentsInMrmSql
 } from './sql/037_add_tzsprds_business_customer_departments'
+import { correctBpmnInstancesSql02122026 } from './sql/038_correct_bpmn_instances_02122026'
 
 type Migration = {
   id: string
@@ -278,6 +279,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '037_add_tzsprds_business_customer_departments',
     sql: addTzsprdsBusinessCustomerDepartmentsInSumSql
+  },
+  {
+    id: '038_correct_bpmn_instances_02122026',
+    sql: correctBpmnInstancesSql02122026
   }
 ]
 
