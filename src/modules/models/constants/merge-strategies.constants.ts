@@ -25,7 +25,9 @@ export const TIMESTAMP_PRIORITY_ARTEFACTS = [
   'developing_model_reason',
   'output_table',
   'allocation_assessment_class',
-  'allocation_assessment_parameters'
+  'allocation_assessment_parameters',
+  'target',
+  'data_source_description'
 ] as const
 
 export type TimestampPriorityArtefact =
