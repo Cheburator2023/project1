@@ -98,6 +98,7 @@ import {
   clearRequest17112026ArtefactsInSumSql,
   clearRequest17112026ArtefactsInMrmSql
 } from './sql/034_clear_request_17112026_artefacts'
+import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
 
 type Migration = {
   id: string
@@ -351,6 +352,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInMrmSql
+  },
+  {
+    id: '035_backfill_model_version_23112026',
+    sql: backfillModelVersionFromHistory23112026InMrmSql
   }
 ]
 
