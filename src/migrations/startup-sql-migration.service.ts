@@ -85,6 +85,8 @@ import {
   seedRecalibrationModelStatusesInSumSql
 } from './sql/031_seed_recalibration_model_statuses'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
+import { deactivateDuplicateModelIndicatorValuesSql } from './sql/031_deactivate_duplicate_model_indicator_values'
+import { disableModelIndicatorEditingInSumSql } from './sql/032_disable_model_indicator_editing_in_sum'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
 import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
@@ -253,6 +255,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '034_clear_request_17112026_artefacts',
     sql: clearRequest17112026ArtefactsInSumSql
+  },
+  {
+    id: '032_disable_model_indicator_editing_in_sum',
+    sql: disableModelIndicatorEditingInSumSql
   }
 ]
 
@@ -356,6 +362,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '035_backfill_model_version_23112026',
     sql: backfillModelVersionFromHistory23112026InMrmSql
+  },
+  {
+    id: '031_deactivate_duplicate_model_indicator_values',
+    sql: deactivateDuplicateModelIndicatorValuesSql
   }
 ]
 
