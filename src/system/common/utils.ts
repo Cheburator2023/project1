@@ -217,23 +217,6 @@ const canEditQuarter = (quarter, year = new Date().getFullYear()) => {
   return now <= gracePeriodEnd
 }
 
-const artefactShownValue = (
-  stringValue?: string | null,
-  originalValue?: string | null
-) => {
-  const name = originalValue?.trim()
-  return name || stringValue
-}
-
-const historyArtefactValue = (
-  techLabel: string,
-  stringValue?: string | null,
-  originalValue?: string | null
-) =>
-  techLabel === 'developing_report'
-    ? artefactShownValue(stringValue, originalValue)
-    : stringValue
-
 const generateModelAlias = (
   rootModelId: string | number | null,
   modelVersion: string | number | null
@@ -250,7 +233,5 @@ export {
   parseDate,
   formatDateTime,
   canEditQuarter,
-  artefactShownValue,
-  historyArtefactValue,
   generateModelAlias
 }

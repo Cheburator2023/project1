@@ -23,7 +23,6 @@ import {
 } from './dto/index.dto'
 
 import { sortOrder } from './constants'
-import { historyArtefactValue } from 'src/system/common/utils'
 import { ModelsService } from '../modules/models/models.service'
 import { Model } from 'src/modules/models/interfaces'
 import { ArtefactHistorySourceService } from 'src/modules/artefacts/services'
@@ -65,7 +64,6 @@ interface RawHistoryRow {
   artefact_label?: string
   artefact_value_id?: number | null
   artefact_string_value: string
-  artefact_original_value?: string | null
   effective_from: string
   creator?: string | null
   change_source: HistoryChangeSource
@@ -179,9 +177,7 @@ export class ApiService {
         new Date(a.effective_from).getTime()
     )
 
-    return sortedResult.map((item) =>
-      this.formatHistoryRow(item, artefact_tech_label)
-    )
+    return sortedResult.map((item) => this.formatHistoryRow(item))
   }
 
   private tagHistoryRows(
@@ -194,15 +190,11 @@ export class ApiService {
     }))
   }
 
-  private formatHistoryRow(item: RawHistoryRow, artefactTechLabel: string) {
+  private formatHistoryRow(item: RawHistoryRow) {
     return {
       artefact_id: Number(item.artefact_id),
       artefact_label: item.artefact_label,
-      artefact_value: historyArtefactValue(
-        artefactTechLabel,
-        item.artefact_string_value,
-        item.artefact_original_value
-      ),
+      artefact_value: item.artefact_string_value,
       change_source: item.change_source,
       effective_from: {
         timestamp: item.effective_from,

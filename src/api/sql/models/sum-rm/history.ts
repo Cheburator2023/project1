@@ -4,7 +4,6 @@ SELECT
     a_.artefact_label,
     ar_.artefact_value_id,
     ar_.artefact_string_value,
-    ar_.artefact_original_value,
     ar_.effective_from,
     ar_.creator
 FROM
