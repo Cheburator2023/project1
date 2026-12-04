@@ -90,6 +90,8 @@ import {
   seedRecalibrationModelStatusesInSumSql
 } from './sql/031_seed_recalibration_model_statuses'
 import { repairDuplicateImplementationDecisions02112026InMrmSql } from './sql/030_repair_duplicate_implementation_decisions_02112026'
+import { deactivateDuplicateModelIndicatorValuesSql } from './sql/031_deactivate_duplicate_model_indicator_values'
+import { disableModelIndicatorEditingInSumSql } from './sql/032_disable_model_indicator_editing_in_sum'
 import { correctBpmnInstancesSql22102026 } from './sql/026_correct_bpmn_instances_22102026'
 import { addDigitalAssistantAndPersonalDataArtefactsInSumSql } from './sql/031_add_digital_assistant_and_personal_data_artefacts'
 import { addDigitalAssistantAndPersonalDataArtefactsInMrmSql } from './sql/032_add_digital_assistant_and_personal_data_artefacts_mrms'
@@ -111,6 +113,17 @@ import {
 import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validator_developing_report_sum_rm'
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
+import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
+import { applyModelStateCorrections05112026Sql } from './sql/040_apply_model_state_corrections_05112026'
+import {
+  clearReleaseDate041InSumSql,
+  clearReleaseDate041InMrmSql
+} from './sql/041_clear_model_introduction_date'
+import { resetRecalcAttemptsAfterCorrectionsSql } from './sql/043_reset_all_model_recalc_attempts'
+import {
+  updateStreamInSumSql,
+  updateStreamInMrmSql
+} from './sql/044_update_ds_stream_ai_partnerships'
 
 type Migration = {
   id: string
@@ -273,6 +286,26 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '037_add_tzsprds_business_customer_departments',
     sql: addTzsprdsBusinessCustomerDepartmentsInSumSql
+  },
+  {
+    id: '032_disable_model_indicator_editing_in_sum',
+    sql: disableModelIndicatorEditingInSumSql
+  },
+  {
+    id: '040_apply_model_state_corrections_05112026',
+    sql: applyModelStateCorrections05112026Sql
+  },
+  {
+    id: '041_clear_model_introduction_date',
+    sql: clearReleaseDate041InSumSql
+  },
+  {
+    id: '043_reset_all_model_recalc_attempts',
+    sql: resetRecalcAttemptsAfterCorrectionsSql
+  },
+  {
+    id: '044_update_ds_stream_ai_partnerships',
+    sql: updateStreamInSumSql
   }
 ]
 
@@ -408,6 +441,22 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '040_developing_report_history_source',
     sql: developingReportHistorySourceSql
+  },
+  {
+    id: '035_backfill_model_version_23112026',
+    sql: backfillModelVersionFromHistory23112026InMrmSql
+  },
+  {
+    id: '031_deactivate_duplicate_model_indicator_values',
+    sql: deactivateDuplicateModelIndicatorValuesSql
+  },
+  {
+    id: '041_clear_model_introduction_date',
+    sql: clearReleaseDate041InMrmSql
+  },
+  {
+    id: '044_update_ds_stream_ai_partnerships',
+    sql: updateStreamInMrmSql
   }
 ]
 
