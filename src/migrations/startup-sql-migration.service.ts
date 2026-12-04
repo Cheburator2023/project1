@@ -124,6 +124,7 @@ import {
   updateStreamInSumSql,
   updateStreamInMrmSql
 } from './sql/044_update_ds_stream_ai_partnerships'
+import { restoreBpmnInstanceAfterRollbackSql } from './sql/045_restore_bpmn_instance_after_rollback'
 
 type Migration = {
   id: string
@@ -306,6 +307,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '044_update_ds_stream_ai_partnerships',
     sql: updateStreamInSumSql
+  },
+  {
+    id: '045_restore_bpmn_instance_after_rollback',
+    sql: restoreBpmnInstanceAfterRollbackSql
   }
 ]
 
