@@ -1,5 +1,33 @@
 # Semantic Versioning Changelog
 
+# [1.71.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.70.0...v1.71.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* дублирование значения поля индикатора модели ([1c1c6f7](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/1c1c6f7c70424edd76b6acc0d1ebfde4fc9ed412))
+* исправление дублирования значения в справочнике атрибута "Индикатор модели" ([6baa8a7](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/6baa8a795ac34390d810d758b0d300a19987f704))
+* миграция для версия модели ([ba4c81d](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/ba4c81d2dcaff16ae8ef54a1f11e1fb13d42745d))
+* скрипт для версии модели ([5c8059d](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5c8059dbf93dbe07a6ef09946711349f29e7aadf))
+
+
+### Features
+
+* корректировка этапов и статусов моделей, очистка дат и сброс попыток пересчёта ([e53b247](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/e53b2470d810f08f50eca494581659b67502aa5f))
+
+# [1.70.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.1...v1.70.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* доработки теста для истории цифрового помощника ([ebda324](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/ebda3247489ecd58656aa7110e57aaa53c6433a3))
+
+
+### Features
+
+* добавление новых полей ЦП и персональные данные ([f1ffd82](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f1ffd82459bbb55c5a73f78b48ceb85143d95773))
+* добавление новых полей ЦП и персональные данные ([f84552f](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f84552f9f7798ae9ef8b57a27f19ba664513472b))
+
 ## [1.69.1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.0...v1.69.1) (2026-11-19)
 
 
