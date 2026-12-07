@@ -64,11 +64,14 @@ export function validateActiveModel(model: Record<string, unknown>) {
     'implementation_validity',
     'validity_approve',
     'ds_department',
-    'model_version',
-    'developing_report'
+    'model_version'
   ]
   const hasValue = (key: string) =>
     [model[key]].flat().some((value) => String(value ?? '').trim() !== '')
+  if (!hasValue('developing_report') &&
+      !(model.model_source === 'sum' && hasValue('developing_report_file_name'))) {
+    required.push('developing_report')
+  }
   const creditRisk = model.model_risk_type === 'Кредитный риск'
   if (creditRisk && model.model_type === 'Риск-модели')
     required.push('rating_model')
