@@ -199,6 +199,7 @@ LEFT JOIN (
         MAX(CASE WHEN artefact_id = 2043 THEN artefact_string_value ELSE NULL END) AS target,
         MAX(CASE WHEN artefact_id = 2044 THEN artefact_string_value ELSE NULL END) AS calibration_method,
         MAX(CASE WHEN artefact_id = 2045 THEN artefact_string_value ELSE NULL END) AS developing_report,
+        MAX(CASE WHEN artefact_id = 2045 THEN artefact_original_value ELSE NULL END) AS developing_report_file_name,
         MAX(CASE WHEN artefact_id = 2046 THEN artefact_string_value ELSE NULL END) AS name_and_version_rating_system,
         MAX(CASE WHEN artefact_id = 2047 THEN artefact_string_value ELSE NULL END) AS version_it_implementation,
         MAX(CASE WHEN artefact_id = 2048 THEN artefact_string_value ELSE NULL END) AS responsible_subdivision_and_project_lead_for_it_implementation,
@@ -303,6 +304,7 @@ LEFT JOIN (
             artefact_realizations_new.model_id,
             artefact_realizations_new.artefact_id,
             artefact_realizations_new.artefact_string_value,
+            artefact_realizations_new.artefact_original_value,
             artefact_realizations_new.effective_from,
             artefact_realizations_new.artefact_custom_type,
             ROW_NUMBER() OVER (
