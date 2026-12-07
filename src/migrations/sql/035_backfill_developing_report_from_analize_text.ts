@@ -1,4 +1,5 @@
 // СУМ: файл из analize_text_about_developing (44) копируется в пустой developing_report (249).
+// effective_from берётся у записи 44, а не ставится временем запуска скрипта.
 const backfillDevelopingReportFromAnalizeTextInSumSql: string = `
 SET LOCAL lock_timeout = '10s';
 LOCK TABLE artefact_realizations IN SHARE ROW EXCLUSIVE MODE;
@@ -29,7 +30,8 @@ INSERT INTO artefact_realizations (
     artefact_value_id,
     artefact_string_value,
     artefact_original_value,
-    creator
+    creator,
+    effective_from
 )
 SELECT
     source.model_id,
@@ -37,14 +39,16 @@ SELECT
     source.artefact_value_id,
     source.artefact_string_value,
     source.artefact_original_value,
-    source.creator
+    source.creator,
+    source.effective_from
   FROM (
       SELECT DISTINCT ON (model_id)
              model_id,
              artefact_value_id,
              artefact_string_value,
              artefact_original_value,
-             creator
+             creator,
+             effective_from
         FROM artefact_realizations
        WHERE artefact_id = 44
          AND effective_to = timestamp '9999-12-31 23:59:59'

@@ -4,7 +4,10 @@ import { ModelsService } from './models.service'
 jest.mock('@nestjs/axios', () => ({ HttpService: jest.fn() }))
 
 describe('model editing rules', () => {
-  const database = { query: jest.fn() }
+  const database = {
+    query: jest.fn().mockResolvedValue([{}]),
+    transaction: jest.fn((fn) => fn())
+  }
   const sum = { getModelById: jest.fn() }
   const service = new ModelsService(
     sum as any,
@@ -50,10 +53,33 @@ describe('model editing rules', () => {
     ['business_customer', '0']
   ])('persists free text for %s', async (role, version) => {
     await update([item('model_version', version)], role)
+    expect(database.transaction).toHaveBeenCalledTimes(1)
+    expect(database.query).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO artefact_realizations_new'),
+      { model_id: 'id', model_version: version, creator: 'test' }
+    )
     expect(database.query).toHaveBeenCalledWith(
       expect.stringContaining('UPDATE models_new'),
       expect.objectContaining({ model_id: 'id', model_version: version })
     )
+  })
+
+  it('allows a SURM version when SUM stores only recalibration state', async () => {
+    sum.getModelById.mockResolvedValue({ model_desc: 'mrms_recalibration_state' })
+    await update([item('model_version', '3.0.2')], 'validator_lead')
+    expect(database.transaction).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not append history when the same version was saved concurrently', async () => {
+    database.query.mockResolvedValueOnce([])
+    await update([item('model_version', '3.0.2')])
+    expect(database.query).toHaveBeenCalledTimes(1)
+  })
+
+  it('fails the transaction if no version artefact was found', async () => {
+    database.query.mockResolvedValueOnce([{}]).mockResolvedValueOnce([])
+    await expect(update([item('model_version', 'нд')])).rejects.toThrow('историю версии')
+    expect(service.executeDatabaseUpdates).not.toHaveBeenCalled()
   })
 
   it('protects a SUM model even when only its surrogate is visible in the registry', async () => {
@@ -117,8 +143,19 @@ describe('model editing rules', () => {
         update([item('active_model', '1')], 'ds', source)
       ).rejects.toThrow('model_version')
       expect(service.executeDatabaseUpdates).not.toHaveBeenCalled()
-      getCurrent.mockResolvedValue([current])
-      await update([item('active_model', '1')], 'validator', source)
+      if (source === 'sum-rm') {
+        getCurrent.mockResolvedValue([{ ...current, model_version: '', developing_report: null,
+          implementation_validity: null, business_customer_departament: null, model_desc: null }])
+        await update([
+          item('active_model', '1'), item('model_version', '3.0.2'),
+          item('developing_report', 'Отчёт'), item('implementation_validity', '07.12.2026'),
+          item('business_customer_departament', 'Отдел'), item('model_desc', 'Описание')
+        ], 'validator_lead', source)
+      } else {
+        getCurrent.mockResolvedValue([{ ...current, developing_report: null,
+          developing_report_file_name: 'Отчёт.docx' }])
+        await update([item('active_model', '1')], 'business_customer', source)
+      }
       expect(service.executeDatabaseUpdates).toHaveBeenCalled()
     }
   )

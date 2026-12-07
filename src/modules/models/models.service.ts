@@ -291,7 +291,10 @@ export class ModelsService {
       model_version = String(numericVersions.reduce((max, version) => Math.max(max, version), 0) + 1)
 
       const parentArtefacts = await this.mrmDatabaseService.query(
-        "SELECT * FROM artefact_realizations_new WHERE model_id = :parent_model_id  AND effective_to = TO_TIMESTAMP('9999-12-31 23:59:59','YYYY-MM-DD HH24:MI:SS')",
+        `SELECT * FROM artefact_realizations_new
+         WHERE model_id = :parent_model_id
+           AND artefact_id NOT IN (SELECT artefact_id FROM artefacts WHERE artefact_tech_label = 'model_version')
+           AND effective_to = timestamp '9999-12-31 23:59:59'`,
         { parent_model_id }
       )
 
@@ -337,7 +340,7 @@ export class ModelsService {
         artefact_value_id: null
       },
       ...artefacts.filter(
-        (artefact) => !['model_name', 'model_version'].includes(artefact.artefact_tech_label)
+        (artefact) => artefact.artefact_tech_label !== 'model_name'
       )
     ].map((artefact) => ({ ...artefact, model_id, creator: user.username }))
 
@@ -671,10 +674,11 @@ export class ModelsService {
           const [current] = await this.fetchAndMergeModels(null, model_id)
           if (!current) throw new BadRequestException('Модель не найдена')
           if (typeof edits.model_version === 'string') {
+            const sumModel = await this.sumModelService.getModelById(model_id)
             if (
               model_source !== MODEL_SOURCES.MRM ||
               current.model_source !== MODEL_SOURCES.MRM ||
-              await this.sumModelService.getModelById(model_id)
+              (sumModel && sumModel.model_desc !== 'mrms_recalibration_state')
             ) {
               throw new ForbiddenException('Версия модели из СУМ доступна только для чтения')
             }
@@ -759,6 +763,7 @@ export class ModelsService {
             switch (artefact_tech_label) {
               case 'model_type':
               case 'significance_validity':
+              case 'business_customer_departament':
               case 'responsible_for_significance_validity':
               case 'segment_name':
               case 'implementation_segment':
@@ -821,11 +826,7 @@ export class ModelsService {
       }
 
       for (const version of versionsForUpdate) {
-        await this.mrmDatabaseService.query(
-          'UPDATE models_new SET model_version = :model_version WHERE model_id = :model_id',
-          version
-        )
-        await this.mrmModelService.updateUpdateDate({ model_id: version.model_id, creator })
+        await this.saveModelVersion(version.model_id, version.model_version, creator)
       }
 
       await this.executeDatabaseUpdates(
@@ -868,6 +869,38 @@ export class ModelsService {
     } catch (error) {
       throw error
     }
+  }
+
+  private async saveModelVersion(model_id: string, model_version: string, creator: string) {
+    const updated = await this.mrmDatabaseService.transaction(async () => {
+      // UPDATE сериализует изменения одной карточки. Повтор запроса не создаёт запись в истории.
+      const changed = await this.mrmDatabaseService.query(
+        `UPDATE models_new SET model_version = :model_version
+         WHERE model_id = :model_id AND model_version IS DISTINCT FROM :model_version
+         RETURNING model_id`,
+        { model_id, model_version }
+      )
+      if (!changed.length) return false
+
+      const history = await this.mrmDatabaseService.query(
+        `WITH version_field AS (
+           SELECT artefact_id FROM artefacts WHERE artefact_tech_label = 'model_version'
+         ), closed AS (
+           UPDATE artefact_realizations_new
+           SET effective_to = statement_timestamp()
+           WHERE model_id = :model_id AND artefact_id IN (SELECT artefact_id FROM version_field)
+             AND effective_to = timestamp '9999-12-31 23:59:59'
+         )
+         INSERT INTO artefact_realizations_new
+           (model_id, artefact_id, artefact_string_value, creator, effective_from)
+         SELECT :model_id, artefact_id, :model_version, :creator, statement_timestamp()
+         FROM version_field RETURNING artefact_id`,
+        { model_id, model_version, creator }
+      )
+      if (history.length !== 1) throw new Error('Не удалось записать историю версии модели')
+      return true
+    })
+    if (updated) await this.mrmModelService.updateUpdateDate({ model_id, creator })
   }
 
   async ensureSurrogateModelExists(model_id): Promise<ModelEntity | null> {

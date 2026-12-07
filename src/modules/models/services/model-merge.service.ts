@@ -93,8 +93,22 @@ export class ModelMergeService {
   ): Promise<Model> {
     const merged: Model = { ...mrmModel }
 
-    // Preserve SUM attributes when MRM doesn't have them or for specific fields
+    const hasMrmReport = Boolean(String(mrmModel.developing_report ?? '').trim())
+    if (!hasMrmReport && (sumModel.developing_report || sumModel.developing_report_file_name)) {
+      merged.developing_report = sumModel.developing_report
+      merged.developing_report_file_name = sumModel.developing_report_file_name
+    }
+
+    // Preserve SUM attributes when MRM doesn't have them or for specific fields.
+    // The report file name belongs to the same side as the report value.
     for (const key in sumModel) {
+      if (
+        key === 'developing_report_file_name' &&
+        hasMrmReport
+      ) {
+        continue
+      }
+
       if (
         mrmModel[key] === null ||
         mrmModel[key] === undefined ||
