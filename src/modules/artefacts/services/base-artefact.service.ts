@@ -173,8 +173,6 @@ export abstract class BaseArtefactService implements IArtefactService {
             ARTEFACT_VALUES t2
             ON
                         t1.ARTEFACT_ID = t2.ARTEFACT_ID
-                    AND
-                        t2.IS_ACTIVE_FLG = '1'
                 INNER JOIN
             ARTEFACT_X_TYPE t3
             ON
@@ -198,7 +196,7 @@ export abstract class BaseArtefactService implements IArtefactService {
 
           const artefactValue = {
             artefact_id: curr.artefact_id,
-            is_active_flag: curr.is_active_flag,
+            is_active_flag: curr.is_active_flg,
             artefact_parent_value_id: curr.artefact_parent_value_id,
             artefact_value_id: curr.artefact_value_id,
             artefact_value: curr.artefact_value

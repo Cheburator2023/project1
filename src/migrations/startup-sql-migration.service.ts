@@ -125,6 +125,10 @@ import {
   updateStreamInMrmSql
 } from './sql/044_update_ds_stream_ai_partnerships'
 import { restoreBpmnInstanceAfterRollbackSql } from './sql/045_restore_bpmn_instance_after_rollback'
+import {
+  artefactsTeamsUpdateSumSql06112026,
+  artefactsTeamsUpdateMrmSql06112026
+} from './sql/031_artefacts_teams_update_06112026'
 
 type Migration = {
   id: string
@@ -311,6 +315,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '045_restore_bpmn_instance_after_rollback',
     sql: restoreBpmnInstanceAfterRollbackSql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateSumSql06112026
   }
 ]
 
@@ -462,6 +470,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '044_update_ds_stream_ai_partnerships',
     sql: updateStreamInMrmSql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateMrmSql06112026
   }
 ]
 
