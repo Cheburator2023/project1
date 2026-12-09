@@ -114,6 +114,7 @@ import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validato
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
 import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
+import { loadProjectRef23112026InSumSql } from './sql/036_load_project_ref_23112026'
 import { applyModelStateCorrections05112026Sql } from './sql/040_apply_model_state_corrections_05112026'
 import {
   clearReleaseDate041InSumSql,
@@ -295,6 +296,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '032_disable_model_indicator_editing_in_sum',
     sql: disableModelIndicatorEditingInSumSql
+  },
+  {
+    id: '036_load_project_ref_23112026',
+    sql: loadProjectRef23112026InSumSql
   },
   {
     id: '040_apply_model_state_corrections_05112026',
