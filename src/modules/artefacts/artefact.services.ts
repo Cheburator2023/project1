@@ -2,7 +2,9 @@ import { Injectable, Inject, forwardRef } from '@nestjs/common'
 import { ArtefactServiceFactory } from './factories'
 import { UpdateArtefactDto } from './dto'
 import { MODEL_SOURCES } from 'src/system/common'
+import { USER_ROLES } from 'src/system/common/constants/user-roles.constants'
 import { ModelServiceFactory } from 'src/modules/models/factories'
+import { canEditSurmVersion } from '../models/rules/model-editing'
 import { UserType } from 'src/decorators'
 import { EnrichedArtefact } from './entities'
 import { ArtefactExecutionContextService } from './services'
@@ -70,7 +72,36 @@ export class ArtefactService {
     const artefactService = this.artefactServiceFactory.getService(
       MODEL_SOURCES.MRM
     )
-    return await artefactService.getArtefactWithPermissions(user)
+    const { data } = await artefactService.getArtefactWithPermissions(user)
+    const isCustomer = user.groups.includes(USER_ROLES.BUSINESS_CUSTOMER)
+    const isLead = user.groups.includes(USER_ROLES.VALIDATOR_LEAD)
+    return {
+      data: data
+        .filter((item) => item.artefact_tech_label !== 'model_version_validation')
+        .map((item) => {
+          const label = item.artefact_tech_label
+          if (label === 'model_version') {
+            return {
+              ...item,
+              is_edit_flg: '1',
+              is_editable_by_role_sum: '0',
+              is_editable_by_role_sum_rm: canEditSurmVersion(user.groups) ? '1' : '0'
+            }
+          }
+          if (
+            (label === 'business_customer_departament' && (isCustomer || isLead)) ||
+            (label === 'significance_validity' && isCustomer)
+          ) {
+            return {
+              ...item,
+              is_edit_flg: '1',
+              is_editable_by_role_sum: '1',
+              is_editable_by_role_sum_rm: '1'
+            }
+          }
+          return item
+        })
+    }
   }
 
   async getBlockListByModel(modelId: string): Promise<{ data: string[] }> {
