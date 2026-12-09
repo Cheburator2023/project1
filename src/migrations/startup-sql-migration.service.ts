@@ -125,6 +125,9 @@ import {
   updateStreamInMrmSql
 } from './sql/044_update_ds_stream_ai_partnerships'
 import { restoreBpmnInstanceAfterRollbackSql } from './sql/045_restore_bpmn_instance_after_rollback'
+import { overrides09122026 } from './sql/046_overrides_09122026'
+import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
+
 
 type Migration = {
   id: string
@@ -311,6 +314,14 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '045_restore_bpmn_instance_after_rollback',
     sql: restoreBpmnInstanceAfterRollbackSql
+  },
+  {
+    id: '046_overrides_09122026',
+    sql: overrides09122026
+  },
+  {
+    id: '047_clear_attributes_09122026',
+    sql: clearAttributes09122026
   }
 ]
 
