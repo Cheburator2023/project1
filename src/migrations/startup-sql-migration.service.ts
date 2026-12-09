@@ -111,6 +111,7 @@ import {
 import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validator_developing_report_sum_rm'
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
+import { restoreDevelopingReportSumHistorySql } from './sql/041_restore_developing_report_sum_history'
 
 type Migration = {
   id: string
@@ -408,6 +409,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '040_developing_report_history_source',
     sql: developingReportHistorySourceSql
+  },
+  {
+    id: '041_restore_developing_report_sum_history',
+    sql: restoreDevelopingReportSumHistorySql
   }
 ]
 

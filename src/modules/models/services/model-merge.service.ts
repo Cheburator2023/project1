@@ -3,6 +3,8 @@ import { Model } from '../interfaces'
 import {
   TIMESTAMP_PRIORITY_ARTEFACTS,
   SUM_PRIORITY_FIELDS,
+  MODEL_ORIGIN_ARTEFACTS,
+  MODEL_ORIGIN_COMPANION_FIELDS,
   SUM_ARTEFACT_ID_MAPPINGS,
   MRM_ARTEFACT_ID_MAPPINGS
 } from '../constants'
@@ -13,6 +15,7 @@ export class ModelMergeService {
    * Applies merge rules between SUM and SUM‑RM models.
    *
    * Default: MRM priority
+   * Model origin: configured artefacts of a SUM card always keep the SUM value
    * Special case: timestamp-priority for configured artefacts (e.g., rfd)
    *
    * Expects pre-fetched maps (sumMap, mrmMap) produced by ModelMergePrefetchService
@@ -94,15 +97,7 @@ export class ModelMergeService {
     const merged: Model = { ...mrmModel }
 
     // Preserve SUM attributes when MRM doesn't have them or for specific fields.
-    // The report file name belongs to the same side as the report value.
     for (const key in sumModel) {
-      if (
-        key === 'developing_report_file_name' &&
-        mrmModel.developing_report != null
-      ) {
-        continue
-      }
-
       if (
         mrmModel[key] === null ||
         mrmModel[key] === undefined ||
@@ -112,6 +107,8 @@ export class ModelMergeService {
         merged[key] = sumModel[key]
       }
     }
+
+    this.applyModelOrigin(merged, sumModel)
 
     if (TIMESTAMP_PRIORITY_ARTEFACTS.length > 0) {
       const sumMap = options?.sumMap || {}
@@ -154,6 +151,15 @@ export class ModelMergeService {
     }
 
     return merged
+  }
+
+  private applyModelOrigin(merged: Model, sumModel: Model): void {
+    for (const label of MODEL_ORIGIN_ARTEFACTS) {
+      merged[label] = sumModel[label] ?? null
+      for (const companion of MODEL_ORIGIN_COMPANION_FIELDS[label]) {
+        merged[companion] = sumModel[companion] ?? null
+      }
+    }
   }
 
   private preferSumField(key: string, sumValue: unknown): boolean {

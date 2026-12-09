@@ -64,6 +64,7 @@ interface RawHistoryRow {
   artefact_label?: string
   artefact_value_id?: number | null
   artefact_string_value: string
+  artefact_original_value?: string | null
   effective_from: string
   creator?: string | null
   change_source: HistoryChangeSource
@@ -177,7 +178,9 @@ export class ApiService {
         new Date(a.effective_from).getTime()
     )
 
-    return sortedResult.map((item) => this.formatHistoryRow(item))
+    return sortedResult.map((item) =>
+      this.formatHistoryRow(item, artefact_tech_label)
+    )
   }
 
   private tagHistoryRows(
@@ -190,11 +193,11 @@ export class ApiService {
     }))
   }
 
-  private formatHistoryRow(item: RawHistoryRow) {
+  private formatHistoryRow(item: RawHistoryRow, artefactTechLabel: string) {
     return {
       artefact_id: Number(item.artefact_id),
       artefact_label: item.artefact_label,
-      artefact_value: item.artefact_string_value,
+      artefact_value: this.historyValue(item, artefactTechLabel),
       change_source: item.change_source,
       effective_from: {
         timestamp: item.effective_from,
@@ -204,6 +207,15 @@ export class ApiService {
         username: item.creator
       }
     }
+  }
+
+  private historyValue(item: RawHistoryRow, artefactTechLabel: string) {
+    if (artefactTechLabel !== 'developing_report') {
+      return item.artefact_string_value
+    }
+
+    const fileName = item.artefact_original_value?.trim()
+    return fileName || item.artefact_string_value
   }
 
   async createTemplate(templateCreateDto: TemplateCreateDto, user) {

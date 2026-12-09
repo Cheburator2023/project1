@@ -742,12 +742,20 @@ export class ModelsService {
             }
           } else {
             switch (artefact_tech_label) {
+              case 'developing_report':
+                updatesBySource[
+                  isOriginalSumModel ? MODEL_SOURCES.SUM : MODEL_SOURCES.MRM
+                ].artefactsForUpdate.push({
+                  model_id,
+                  ...artefactItem,
+                  creator
+                })
+                continue
               case 'model_type':
               case 'significance_validity':
               case 'responsible_for_significance_validity':
               case 'segment_name':
               case 'implementation_segment':
-              case 'developing_report':
               case 'data_source_description':
               case 'target':
               case 'psi_protocol':
