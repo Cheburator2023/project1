@@ -25,6 +25,14 @@ WHERE
     ar_.model_id = :model_id
 AND
     a_.artefact_tech_label = :artefact_tech_label
+AND (
+    ar_.creator IS NULL
+    OR ar_.creator NOT LIKE 'inherited:%'
+)
+AND (
+    NULLIF(BTRIM(ar_.artefact_string_value), '') IS NOT NULL
+    OR ar_.artefact_value_id IS NOT NULL
+)
 ORDER BY
     ar_.artefact_id,
     av_.artefact_value_id

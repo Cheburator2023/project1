@@ -37,6 +37,14 @@ AND (
     :cutover_at::timestamptz IS NULL
     OR ar_.effective_from < :cutover_at::timestamptz
 )
+AND (
+    ar_.creator IS NULL
+    OR ar_.creator NOT LIKE 'inherited:%'
+)
+AND (
+    NULLIF(BTRIM(ar_.artefact_string_value), '') IS NOT NULL
+    OR ar_.artefact_value_id IS NOT NULL
+)
 ORDER BY
     ar_.artefact_id,
     av_.artefact_value_id

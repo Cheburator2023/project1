@@ -1,5 +1,69 @@
 # Semantic Versioning Changelog
 
+# [1.73.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.72.0...v1.73.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* актуализация значений Стрим Исполнитель ([50ab559](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/50ab5592afebad7c56ac5d7ddae45e29990e18c6))
+* загрузил значения для атрибута проект ([5f26636](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5f266368a3914242e1b64fe4a9fe44a055a84ee9))
+* корректировки и зануление атрибутов ([a721d6c](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a721d6c488c74101537bceb7c2aa44ff9b3e5395))
+* наследование род модели 3.0 ([f1ffa43](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f1ffa433961bbbcc040fabb3c5b1591f37594921))
+
+
+### Features
+
+* enhance artefact editing permissions and model version handling ([5a603fa](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5a603fa65182cd0372ab7f4d116da433cac8efa6))
+* enhance model version handling and permissions in artefact service ([a397ae8](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a397ae80055850a6425b23078fd8f5926e8790d0))
+* Актуализация справочников команд ([dac42ff](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/dac42ff259136dcaf5a1bc5165864625640852dc))
+* Актуализация справочников команд ([3f843b8](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/3f843b8555645d504ef1ddc3da2ac95629f3fdaa))
+* наследование род модели ([2098a35](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/2098a35b903f53da212545f88e1d213fc4276dec))
+
+# [1.72.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.71.0...v1.72.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* актуализация значений Стрим Исполнитель ([cc6acc9](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/cc6acc9ee9f1eb1d418498d51dea2c4a185af85f))
+* вернул забытую transaction ([7da0253](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/7da02538afefb1a1dc444763e32de75d3268cf4e))
+* восстановить экземпляр процесса после отката модели (COMMON-210) ([d82b337](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/d82b337554fe4da21c517c1703af24a5550ea6ba))
+* закрывал только активную запись артефакта при сохранении ([cf872c6](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/cf872c6942363f76a1f5414e5833c256db95bc73))
+* историю стрим исполнитель для sum читать по artefact_id 7 ([4ce520c](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/4ce520cc7cbcca3b04e7b329297f055ce0ea1cbd))
+* отчет о разработке 3.0 ([6233a54](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/6233a54db981c691cc455b4ec3f91e31468b2240))
+* отчет о разработки ([01e3436](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/01e3436b69315d7a7c71c9c86041fc2d1cba6724))
+* подразделение разработки и вендор тоже читать по sum artefact_id 7 ([7a59e44](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/7a59e441d63b8bd93bf678fd12eca2fbf872dacd))
+* поправил маршрутизацию для 8 атрибутов и порядок бэкфила отсечки ([205f7a1](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/205f7a15b7c7f995cc88782db69e492ef07c3a0b))
+* поправил неверный sum id у target и добавил явный маппинг истории для target и data_source_description ([f863ea9](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f863ea91e81d035afa4ab0e917c4c4a1d4a39b0f))
+* пофиксил миграцию для отчета по разработке ([0a39b32](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/0a39b32546a88b25659a735bbd9b006789ea8a09))
+* ролевая для отчета по разработке ([0a45310](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/0a453109b6bebf236c825c0eda255de0bcc4a095))
+* убрал потерю старых записей истории мрмс при частичной синхронизации ([c00e365](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/c00e365e848b91345e2cc090830410dd3a883a7d))
+* убрал потерю старых записей истории мрмс при частичной синхронизации ([ad5c896](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/ad5c89655eed443f81b6c7c708b2770699551a39))
+* убрал случайно измененные правильно синхронзиции у атрибутов ([38d51c4](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/38d51c4732120b51c91e5751bf57fc9e4d8c1a01))
+
+
+### Features
+
+* добавил миграцию artefact_history_source для 10 атрибутов и механизм для target и data_source_description ([b6182e4](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/b6182e42a7c25533a4f3e9e61b0098bd1455222b))
+* завёл миграции artefact_history_source и cutover в автоматический мигратор ([8019be4](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/8019be4800bfc5cd1582592201f3ef81cd593d3c))
+* история для цифрового помощника и наличие персональных данных ([7552e91](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/7552e911f930c98f30e89c9a3cd6f5e26ca52b8b))
+* отчет по разработке ([9ab1e44](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/9ab1e4477aa94add5dc2911fdda8f298109a23de))
+* убрал дубли двойной записи в merge и вернул историю сум до cutover в partial_sync ([07b70ae](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/07b70aeaea77fe8f7ded859f21ae078bd4807a3a))
+
+# [1.71.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.70.0...v1.71.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* дублирование значения поля индикатора модели ([1c1c6f7](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/1c1c6f7c70424edd76b6acc0d1ebfde4fc9ed412))
+* исправление дублирования значения в справочнике атрибута "Индикатор модели" ([6baa8a7](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/6baa8a795ac34390d810d758b0d300a19987f704))
+* миграция для версия модели ([ba4c81d](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/ba4c81d2dcaff16ae8ef54a1f11e1fb13d42745d))
+* скрипт для версии модели ([5c8059d](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5c8059dbf93dbe07a6ef09946711349f29e7aadf))
+
+
+### Features
+
+* корректировка этапов и статусов моделей, очистка дат и сброс попыток пересчёта ([e53b247](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/e53b2470d810f08f50eca494581659b67502aa5f))
+
 # [1.70.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.69.1...v1.70.0) (2026-11-27)
 
 
