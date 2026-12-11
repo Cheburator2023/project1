@@ -29,6 +29,18 @@ describe('ModelMergeService: COMMON-4 recalibrations', () => {
     }], [], null)).toEqual([])
   })
 
+  it('uses the new SUM report and its file name when the registry value is blank', async () => {
+    const [card] = await service.mergeModels([{
+      system_model_id: 'id', model_source: 'sum', developing_report: 'file-id',
+      developing_report_file_name: 'Отчёт.docx'
+    }], [{
+      system_model_id: 'id', model_source: 'sum-rm', developing_report: ' ',
+      developing_report_file_name: null
+    }], null)
+    expect(card.developing_report).toBe('file-id')
+    expect(card.developing_report_file_name).toBe('Отчёт.docx')
+  })
+
   it('preserves normal SUM priority for ordinary cards', async () => {
     const [actual] = await service.mergeModels([{
       system_model_id: 'regular', model_source: 'sum', model_name: 'SUM',

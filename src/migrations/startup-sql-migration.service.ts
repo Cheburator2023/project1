@@ -114,6 +114,7 @@ import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validato
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
 import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
+import { loadProjectRef23112026InSumSql } from './sql/036_load_project_ref_23112026'
 import { applyModelStateCorrections05112026Sql } from './sql/040_apply_model_state_corrections_05112026'
 import {
   clearReleaseDate041InSumSql,
@@ -125,6 +126,12 @@ import {
   updateStreamInMrmSql
 } from './sql/044_update_ds_stream_ai_partnerships'
 import { restoreBpmnInstanceAfterRollbackSql } from './sql/045_restore_bpmn_instance_after_rollback'
+import {
+  artefactsTeamsUpdateSumSql06112026,
+  artefactsTeamsUpdateMrmSql06112026
+} from './sql/031_artefacts_teams_update_06112026'
+import { overrides09122026 } from './sql/046_overrides_09122026'
+import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
 import {
   closeDsStream09122026InMrmSql,
   updateDsStream09122026InSumSql
@@ -297,6 +304,10 @@ const SUM_MIGRATIONS: Migration[] = [
     sql: disableModelIndicatorEditingInSumSql
   },
   {
+    id: '036_load_project_ref_23112026',
+    sql: loadProjectRef23112026InSumSql
+  },
+  {
     id: '040_apply_model_state_corrections_05112026',
     sql: applyModelStateCorrections05112026Sql
   },
@@ -315,6 +326,18 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '045_restore_bpmn_instance_after_rollback',
     sql: restoreBpmnInstanceAfterRollbackSql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateSumSql06112026
+  },
+  {
+    id: '046_overrides_09122026',
+    sql: overrides09122026
+  },
+  {
+    id: '047_clear_attributes_09122026',
+    sql: clearAttributes09122026
   },
   {
     id: '046_adjust_ds_stream_09122026',
@@ -470,6 +493,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '044_update_ds_stream_ai_partnerships',
     sql: updateStreamInMrmSql
+  },
+  {
+    id: '031_artefacts_teams_update_06112026',
+    sql: artefactsTeamsUpdateMrmSql06112026
   },
   {
     id: '046_adjust_ds_stream_09122026',

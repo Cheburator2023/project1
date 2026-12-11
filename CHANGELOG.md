@@ -1,5 +1,24 @@
 # Semantic Versioning Changelog
 
+# [1.73.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.72.0...v1.73.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* актуализация значений Стрим Исполнитель ([50ab559](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/50ab5592afebad7c56ac5d7ddae45e29990e18c6))
+* загрузил значения для атрибута проект ([5f26636](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5f266368a3914242e1b64fe4a9fe44a055a84ee9))
+* корректировки и зануление атрибутов ([a721d6c](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a721d6c488c74101537bceb7c2aa44ff9b3e5395))
+* наследование род модели 3.0 ([f1ffa43](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/f1ffa433961bbbcc040fabb3c5b1591f37594921))
+
+
+### Features
+
+* enhance artefact editing permissions and model version handling ([5a603fa](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/5a603fa65182cd0372ab7f4d116da433cac8efa6))
+* enhance model version handling and permissions in artefact service ([a397ae8](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a397ae80055850a6425b23078fd8f5926e8790d0))
+* Актуализация справочников команд ([dac42ff](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/dac42ff259136dcaf5a1bc5165864625640852dc))
+* Актуализация справочников команд ([3f843b8](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/3f843b8555645d504ef1ddc3da2ac95629f3fdaa))
+* наследование род модели ([2098a35](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/2098a35b903f53da212545f88e1d213fc4276dec))
+
 # [1.72.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.71.0...v1.72.0) (2026-12-07)
 
 
