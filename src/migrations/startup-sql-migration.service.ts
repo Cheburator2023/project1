@@ -130,6 +130,7 @@ import {
   updateStreamInMrmSql
 } from './sql/044_update_ds_stream_ai_partnerships'
 import { restoreBpmnInstanceAfterRollbackSql } from './sql/045_restore_bpmn_instance_after_rollback'
+import { alterArtefactsAddIsRequiredFlg } from './sql/046_alter_artefacts_add_is_required'
 
 type Migration = {
   id: string
@@ -324,6 +325,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '045_restore_bpmn_instance_after_rollback',
     sql: restoreBpmnInstanceAfterRollbackSql
+  },
+  {
+    id: '046_alter_artefacts_add_is_required',
+    sql: alterArtefactsAddIsRequiredFlg
   }
 ]
 
