@@ -135,6 +135,10 @@ import { overrides09122026 } from './sql/046_overrides_09122026'
 import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
 import { correctBpmnInstancesSql02122026 } from './sql/038_correct_bpmn_instances_02122026'
 import { alterArtefactsAddIsRequiredFlg } from './sql/046_alter_artefacts_add_is_required'
+import {
+  closeDsStream09122026InMrmSql,
+  updateDsStream09122026InSumSql
+} from './sql/046_adjust_ds_stream_09122026'
 
 type Migration = {
   id: string
@@ -345,6 +349,10 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '046_alter_artefacts_add_is_required',
     sql: alterArtefactsAddIsRequiredFlg
+  },
+  {
+    id: '046_adjust_ds_stream_09122026',
+    sql: updateDsStream09122026InSumSql
   }
 ]
 
@@ -504,6 +512,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '031_artefacts_teams_update_06112026',
     sql: artefactsTeamsUpdateMrmSql06112026
+  },
+  {
+    id: '046_adjust_ds_stream_09122026',
+    sql: closeDsStream09122026InMrmSql
   }
 ]
 
