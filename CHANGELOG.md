@@ -1,5 +1,21 @@
 # Semantic Versioning Changelog
 
+# [1.74.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.73.0...v1.74.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* Баг. Восстановление задачи после отката модели ([6d495c6](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/6d495c618ecb4265b96f8b0064c5bbfef728dac1))
+* Баг. Восстановление задачи после отката модели ([a4eb9cd](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/a4eb9cdea47cc8ec87116f4c1349007f1da4cdcc))
+* Доработка правил редактирования атрибутов мониторинга ([1754918](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/1754918e207ea9a6b6b654cf8b16363fecf6bf35))
+* доработка стрим исполнитель для трех моделей ([de4f6c7](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/de4f6c78173d42faa30fc1515348b4ce37b6b927))
+* исправление атрибутов ([9fff943](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/9fff943282d9381d84637fa10ef92b5405a373a4))
+
+
+### Features
+
+* отчет о разработке 4.0 ([2865b6f](https://git.sfera.inno.local:7999/SUMD/mrms-backend/commit/2865b6fc591819026c5765e2d3805bbf265b3275))
+
 # [1.73.0](https://git.sfera.inno.local:7999/SUMD/mrms-backend/compare/v1.72.0...v1.73.0) (2026-12-09)
 
 
