@@ -132,6 +132,8 @@ import {
 } from './sql/031_artefacts_teams_update_06112026'
 import { overrides09122026 } from './sql/046_overrides_09122026'
 import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
+import { correctBpmnInstancesSql02122026 } from './sql/038_correct_bpmn_instances_02122026'
+import { alterArtefactsAddIsRequiredFlg } from './sql/046_alter_artefacts_add_is_required'
 
 type Migration = {
   id: string
@@ -334,6 +336,14 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '047_clear_attributes_09122026',
     sql: clearAttributes09122026
+  },
+  {
+    id: '038_correct_bpmn_instances_02122026',
+    sql: correctBpmnInstancesSql02122026
+  },
+  {
+    id: '046_alter_artefacts_add_is_required',
+    sql: alterArtefactsAddIsRequiredFlg
   }
 ]
 
