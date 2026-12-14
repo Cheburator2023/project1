@@ -139,6 +139,7 @@ import {
   closeDsStream09122026InMrmSql,
   updateDsStream09122026InSumSql
 } from './sql/046_adjust_ds_stream_09122026'
+import { clearAttributes14122026 } from './sql/048_clear_attributes_14122026'
 
 type Migration = {
   id: string
@@ -516,6 +517,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '046_adjust_ds_stream_09122026',
     sql: closeDsStream09122026InMrmSql
+  },
+  {
+    id: '048_clear_attributes_14122026',
+    sql: clearAttributes14122026
   }
 ]
 
