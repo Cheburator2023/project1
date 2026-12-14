@@ -132,6 +132,7 @@ import {
 } from './sql/031_artefacts_teams_update_06112026'
 import { overrides09122026 } from './sql/046_overrides_09122026'
 import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
+import { clearAttributes14122026 } from './sql/048_clear_attributes_14122026'
 
 type Migration = {
   id: string
@@ -489,6 +490,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '031_artefacts_teams_update_06112026',
     sql: artefactsTeamsUpdateMrmSql06112026
+  },
+  {
+    id: '048_clear_attributes_14122026',
+    sql: clearAttributes14122026
   }
 ]
 
