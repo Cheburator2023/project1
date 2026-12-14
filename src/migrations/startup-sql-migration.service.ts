@@ -113,6 +113,7 @@ import {
 import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validator_developing_report_sum_rm'
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
+import { restoreDevelopingReportSumHistorySql } from './sql/041_restore_developing_report_sum_history'
 import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
 import { loadProjectRef23112026InSumSql } from './sql/036_load_project_ref_23112026'
 import { applyModelStateCorrections05112026Sql } from './sql/040_apply_model_state_corrections_05112026'
@@ -479,6 +480,10 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '040_developing_report_history_source',
     sql: developingReportHistorySourceSql
+  },
+  {
+    id: '041_restore_developing_report_sum_history',
+    sql: restoreDevelopingReportSumHistorySql
   },
   {
     id: '035_backfill_model_version_23112026',
