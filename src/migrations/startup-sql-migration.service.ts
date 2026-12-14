@@ -113,6 +113,7 @@ import {
 import { grantValidatorDevelopingReportSumRmSql } from './sql/038_grant_validator_developing_report_sum_rm'
 import { addDigitalAssistantHistorySourceSql } from './sql/039_add_digital_assistant_history_source'
 import { developingReportHistorySourceSql } from './sql/040_developing_report_history_source'
+import { restoreDevelopingReportSumHistorySql } from './sql/041_restore_developing_report_sum_history'
 import { backfillModelVersionFromHistory23112026InMrmSql } from './sql/035_backfill_model_version_23112026'
 import { loadProjectRef23112026InSumSql } from './sql/036_load_project_ref_23112026'
 import { applyModelStateCorrections05112026Sql } from './sql/040_apply_model_state_corrections_05112026'
@@ -132,6 +133,13 @@ import {
 } from './sql/031_artefacts_teams_update_06112026'
 import { overrides09122026 } from './sql/046_overrides_09122026'
 import { clearAttributes09122026 } from './sql/047_clear_attributes_09122026'
+import { correctBpmnInstancesSql02122026 } from './sql/038_correct_bpmn_instances_02122026'
+import { alterArtefactsAddIsRequiredFlg } from './sql/046_alter_artefacts_add_is_required'
+import {
+  closeDsStream09122026InMrmSql,
+  updateDsStream09122026InSumSql
+} from './sql/046_adjust_ds_stream_09122026'
+import { clearAttributes14122026 } from './sql/048_clear_attributes_14122026'
 
 type Migration = {
   id: string
@@ -334,6 +342,18 @@ const SUM_MIGRATIONS: Migration[] = [
   {
     id: '047_clear_attributes_09122026',
     sql: clearAttributes09122026
+  },
+  {
+    id: '038_correct_bpmn_instances_02122026',
+    sql: correctBpmnInstancesSql02122026
+  },
+  {
+    id: '046_alter_artefacts_add_is_required',
+    sql: alterArtefactsAddIsRequiredFlg
+  },
+  {
+    id: '046_adjust_ds_stream_09122026',
+    sql: updateDsStream09122026InSumSql
   }
 ]
 
@@ -471,6 +491,10 @@ const MRM_MIGRATIONS: Migration[] = [
     sql: developingReportHistorySourceSql
   },
   {
+    id: '041_restore_developing_report_sum_history',
+    sql: restoreDevelopingReportSumHistorySql
+  },
+  {
     id: '035_backfill_model_version_23112026',
     sql: backfillModelVersionFromHistory23112026InMrmSql
   },
@@ -489,6 +513,14 @@ const MRM_MIGRATIONS: Migration[] = [
   {
     id: '031_artefacts_teams_update_06112026',
     sql: artefactsTeamsUpdateMrmSql06112026
+  },
+  {
+    id: '046_adjust_ds_stream_09122026',
+    sql: closeDsStream09122026InMrmSql
+  },
+  {
+    id: '048_clear_attributes_14122026',
+    sql: clearAttributes14122026
   }
 ]
 
