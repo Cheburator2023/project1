@@ -54,6 +54,10 @@ export class TSLGLogger extends LoggerInterface {
 
   private originalConsole = ORIGINAL_CONSOLE
 
+  private lastTtlReconnectTime = 0
+
+  private reconnecting = false
+
   constructor(config: any = {}) {
     super()
     this.config = this.mergeWithDefaults(config)
@@ -100,9 +104,17 @@ export class TSLGLogger extends LoggerInterface {
       )} | env.NODE_ENV=${String(process.env.NODE_ENV)}`
     )
 
-    this.connectionManager.connect()
+    void this.connectionManager.connect()
 
     if (this.config.connectionTTL > 0) {
+      if (this.config.connectionTTL < 10000) {
+        writeStderr(
+          `[TSLG] connectionTTL=${this.config.connectionTTL}ms is very aggressive ` +
+          `(< 10s). This causes a reconnect every second and can exhaust ` +
+          `maxConnectionAttempts during agent unavailability. ` +
+          `Consider TSLG_CONNECTION_TTL_MS >= 60000 or 0 (disabled).`
+        )
+      }
       this.startTTLMonitor()
     }
 
@@ -540,13 +552,22 @@ export class TSLGLogger extends LoggerInterface {
       const timeSinceReconnect =
         now - this.connectionManager.getLastConnectionTime()
 
+      const minTtlInterval = Math.max(this.config.connectionTTL, 10000)
+      if (now - this.lastTtlReconnectTime < minTtlInterval) {
+        return
+      }
+
       if (timeSinceReconnect >= this.config.connectionTTL) {
+        this.lastTtlReconnectTime = now
         writeStdout(
           `[TSLG] TTL ${this.config.connectionTTL}ms expired, scheduling reconnection for load balancing`
         )
         await this.performGracefulReconnect()
       }
     }, 1000)
+    if (typeof this.ttlInterval.unref === 'function') {
+      this.ttlInterval.unref()
+    }
   }
 
   private startBufferFlushMonitor(): void {
@@ -566,9 +587,18 @@ export class TSLGLogger extends LoggerInterface {
         )
       }
     }, this.config.bufferFlushInterval)
+    if (typeof this.flushInterval.unref === 'function') {
+      this.flushInterval.unref()
+    }
   }
 
+  /**
+   * Graceful reconnect по TTL (для балансировки).
+   */
   private async performGracefulReconnect(): Promise<void> {
+    if (this.reconnecting) return
+    this.reconnecting = true
+
     try {
       writeStdout('[TSLG] Starting graceful reconnection for load balancing')
 
@@ -585,16 +615,24 @@ export class TSLGLogger extends LoggerInterface {
         this.connectionManager.close()
       }
 
-      this.connectionManager.connect()
-      this.metrics.ttlReconnections++
-
-      writeStdout('[TSLG] Graceful reconnection completed successfully')
+      const ok = await this.connectionManager.connect()
+      if (ok) {
+        this.metrics.ttlReconnections++
+        writeStdout('[TSLG] Graceful reconnection completed successfully')
+      } else {
+        writeStderr(
+          '[TSLG] Graceful reconnection did not establish a connection; ' +
+          'reconnect scheduled by connect()/socket handlers'
+        )
+      }
     } catch (error) {
       writeStderr(
         `[TSLG] Graceful reconnection failed: ${
           error instanceof Error ? error.message : String(error)
         }`
       )
+    } finally {
+      this.reconnecting = false
     }
   }
 
